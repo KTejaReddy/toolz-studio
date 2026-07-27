@@ -6,8 +6,7 @@ import { Html, Float } from '@react-three/drei';
 import * as THREE from 'three';
 import ToolPlanet from '../ToolPlanet';
 import data from '@/data/tools-data.json';
-import Link from 'next/link';
-import { motion } from 'framer-motion';
+import { Tool } from '@/types';
 
 const FEATURED_SLUGS = [
   'chatgpt',
@@ -18,10 +17,10 @@ const FEATURED_SLUGS = [
   'github-copilot'
 ];
 
-function OrbitingPlanet({ tool, radius, angleOffset, speed, size }: { tool: any, radius: number, angleOffset: number, speed: number, size: 'sm' | 'md' | 'lg' }) {
+function OrbitingPlanet({ tool, radius, angleOffset, speed, size }: { tool: Tool, radius: number, angleOffset: number, speed: number, size: 'sm' | 'md' | 'lg' }) {
   const ref = useRef<THREE.Group>(null!);
 
-  useFrame((state, delta) => {
+  useFrame((state) => {
     if (!ref.current) return;
     const time = state.clock.getElapsedTime();
     const currentAngle = angleOffset + time * speed;

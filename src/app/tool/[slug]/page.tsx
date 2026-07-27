@@ -6,7 +6,6 @@ import ToolHeaderClient from '@/components/ToolHeaderClient';
 import SimilarTools from '@/components/SimilarTools';
 import RelatedTools from '@/components/RelatedTools';
 import { ChevronRight, Check, Award, Lightbulb, Users } from 'lucide-react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 interface ToolPageProps {
   params: Promise<{ slug: string }>;

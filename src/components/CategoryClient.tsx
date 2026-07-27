@@ -4,7 +4,6 @@ import React, { useState, useMemo } from 'react';
 import { Tool } from '@/types';
 import { Search } from 'lucide-react';
 import { Input } from '@/components/ui/input';
-import ToolGrid from './ToolGrid';
 import ToolCard from './ToolCard';
 
 interface CategoryClientProps {

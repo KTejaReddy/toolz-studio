@@ -3,23 +3,11 @@
 import React, { useMemo } from 'react';
 import { useSearchParams } from 'next/navigation';
 import data from '@/data/tools-data.json';
-import ToolGrid from './ToolGrid';
 import CategoryGrid from './CategoryGrid';
 import ToolCard from './ToolCard';
 import HeroCanvas from './canvas/HeroCanvas';
 import { Search, Sparkles } from 'lucide-react';
 import { motion } from 'framer-motion';
-
-const FEATURED_SLUGS = [
-  'chatgpt',
-  'claude',
-  'google-gemini',
-  'cursor',
-  'perplexity-ai',
-  'github-copilot',
-  'midjourney',
-  'runway'
-];
 
 export default function HomeClient() {
   const searchParams = useSearchParams();
@@ -37,10 +25,6 @@ export default function HomeClient() {
         tool.category.toLowerCase().includes(q)
     );
   }, [query, tools]);
-
-  const featuredTools = useMemo(() => {
-    return tools.filter((tool) => FEATURED_SLUGS.includes(tool.slug));
-  }, [tools]);
 
   const isSearching = query.trim().length > 0;
 

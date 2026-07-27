@@ -5,8 +5,9 @@ import { useRouter } from 'next/navigation';
 import { Search, X } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import toolsData from '@/data/tools-data.json';
-import Link from 'next/link';
 import { cn } from '@/lib/utils';
+import { Tool } from '@/types';
+import Image from 'next/image';
 
 export default function GlobalSearch({ isMobile = false }: { isMobile?: boolean }) {
   const [searchQuery, setSearchQuery] = useState('');
@@ -117,11 +118,11 @@ export default function GlobalSearch({ isMobile = false }: { isMobile?: boolean 
           <div className="px-2 pt-2 flex flex-col gap-1">
             {filteredTools.length > 0 ? (
               filteredTools.map((tool) => (
-                <SearchResultItem key={tool.id} tool={tool} onClick={() => handleSelectTool(tool.slug)} />
+                <SearchResultItem key={tool.slug} tool={tool} onClick={() => handleSelectTool(tool.slug)} />
               ))
             ) : (
               <div className="p-4 text-center text-sm text-zinc-500">
-                No tools found for "{searchQuery}"
+                No tools found for &quot;{searchQuery}&quot;
               </div>
             )}
           </div>
@@ -131,7 +132,7 @@ export default function GlobalSearch({ isMobile = false }: { isMobile?: boolean 
   );
 }
 
-function SearchResultItem({ tool, onClick }: { tool: any, onClick: () => void }) {
+function SearchResultItem({ tool, onClick }: { tool: Tool, onClick: () => void }) {
   const [imgError, setImgError] = useState(false);
 
   return (
@@ -140,15 +141,17 @@ function SearchResultItem({ tool, onClick }: { tool: any, onClick: () => void })
       className="w-full text-left flex items-start gap-3 p-2 hover:bg-white/5 rounded-lg transition-colors group"
     >
       <div 
-        className="w-8 h-8 rounded-lg shrink-0 flex items-center justify-center text-white text-xs font-bold overflow-hidden border border-white/10 shadow-lg"
+        className="w-8 h-8 rounded-lg shrink-0 flex items-center justify-center text-white text-xs font-bold overflow-hidden border border-white/10 shadow-lg relative"
         style={{ backgroundColor: tool.badgeBg || '#3B82F6' }}
       >
         {tool.logo && !imgError ? (
-          <img 
+          <Image 
             src={tool.logo} 
             alt={tool.name} 
-            className="w-full h-full object-cover" 
+            fill
+            className="object-cover" 
             onError={() => setImgError(true)}
+            unoptimized
           />
         ) : (
           tool.badgeInitials
