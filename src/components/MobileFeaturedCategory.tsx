@@ -61,14 +61,17 @@ export default function MobileFeaturedCategory({ category }: MobileFeaturedCateg
                style={{ background: `conic-gradient(from 0deg, transparent 0 340deg, ${colors.to} 360deg)` }} />
         </div>
 
-        {/* Layer 4: Neon Edge & Inner Border */}
-        <div 
-          className="absolute inset-0 rounded-[2.5rem] pointer-events-none z-20"
+        {/* Cinematic Lighting: Top Light & Rim Light */}
+        <div className="absolute inset-0 bg-gradient-to-b from-white/20 via-transparent to-transparent opacity-50 mix-blend-overlay pointer-events-none" />
+        <div className="absolute inset-0 rounded-[2.5rem] pointer-events-none z-20"
           style={{
-            boxShadow: `inset 0 0 0 1px rgba(255,255,255,0.1), inset 0 0 30px ${colors.from}33`,
-            border: `1px solid ${colors.from}44`
+            boxShadow: `inset 0 1px 1px rgba(255,255,255,0.4), inset 0 -1px 1px rgba(0,0,0,0.5), inset 0 0 30px ${colors.from}44`,
+            border: `1px solid ${colors.from}66`
           }}
         />
+
+        {/* Animated Particles Inside Glass */}
+        <div className="absolute inset-0 z-0 bg-[radial-gradient(circle_at_50%_50%,_rgba(255,255,255,0.4)_1px,_transparent_1px)] bg-[length:40px_40px] opacity-20 animate-[spin_60s_linear_infinite] pointer-events-none" />
 
         {/* Layer 5: Content */}
         <div className="absolute inset-0 p-8 flex flex-col justify-between z-30 pointer-events-none transform-gpu" style={{ transform: "translateZ(30px)" }}>
@@ -84,10 +87,21 @@ export default function MobileFeaturedCategory({ category }: MobileFeaturedCateg
             </div>
           </div>
 
-          {/* Centerpiece Logo */}
-          <div className="flex flex-col items-center justify-center -mt-4">
+          {/* Centerpiece Logo with Holographic Offset */}
+          <div className="flex flex-col items-center justify-center -mt-4 relative">
+            {/* Holographic glowing reflection behind the logo */}
+            <motion.div 
+              animate={{ y: [-5, 5, -5], opacity: [0.5, 0.8, 0.5] }}
+              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute top-0 w-24 h-24 blur-xl mix-blend-screen pointer-events-none"
+              style={{
+                clipPath: 'polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)',
+                background: `linear-gradient(135deg, ${colors.from} 0%, ${colors.to} 100%)`
+              }}
+            />
+            
             <div 
-              className="w-24 h-24 mb-6 flex items-center justify-center font-black text-3xl text-white relative shadow-[0_20px_40px_rgba(0,0,0,0.5)]"
+              className="w-24 h-24 mb-6 flex items-center justify-center font-black text-3xl text-white relative shadow-[0_30px_60px_rgba(0,0,0,0.8),_inset_0_1px_1px_rgba(255,255,255,0.4)]"
               style={{
                 clipPath: 'polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)',
                 background: `linear-gradient(135deg, ${colors.from} 0%, ${colors.to} 100%)`
@@ -100,11 +114,11 @@ export default function MobileFeaturedCategory({ category }: MobileFeaturedCateg
                   background: 'linear-gradient(180deg, rgba(20,20,25,0.95) 0%, rgba(5,5,8,1) 100%)'
                 }}
               >
-                <span>{category.name.substring(0, 2).toUpperCase()}</span>
+                <span className="drop-shadow-[0_0_10px_rgba(255,255,255,0.8)]">{category.name.substring(0, 2).toUpperCase()}</span>
               </div>
             </div>
             
-            <h2 className="text-3xl font-black text-white text-center leading-tight drop-shadow-2xl">
+            <h2 className="text-3xl font-black text-white text-center leading-tight drop-shadow-[0_0_20px_rgba(255,255,255,0.3)]">
               {category.name}
             </h2>
           </div>

@@ -41,23 +41,29 @@ export default function MobileCategoryCarousel({ categories }: MobileCategoryCar
   return (
     <div className="md:hidden w-full pb-8 pt-4">
       
-      <div className="flex items-center justify-between px-6 mb-4">
-        <h2 className="text-white font-bold text-lg tracking-wide drop-shadow-md">Explore Constellations</h2>
-        <span className="text-zinc-500 text-sm font-semibold">Swipe </span>
+      <div className="flex items-center justify-between px-6 mb-4 mt-6 relative z-10">
+        <h2 className="text-transparent bg-clip-text bg-gradient-to-r from-white via-zinc-200 to-zinc-500 font-black text-[22px] tracking-tight drop-shadow-md">
+          Explore Sectors
+          <div className="h-0.5 w-1/3 bg-gradient-to-r from-purple-500 to-transparent mt-1 rounded-full" />
+        </h2>
+        <span className="text-purple-400 text-sm font-bold animate-pulse">Swipe &rarr;</span>
       </div>
 
-      <div className="w-full overflow-x-auto flex snap-x snap-mandatory hide-scrollbar gap-4 px-6 pb-6 pt-2">
+      <div className="w-full overflow-x-auto flex snap-x snap-mandatory hide-scrollbar gap-4 px-6 pb-12 pt-4 relative z-10">
         {categories.map((category) => {
           const neonColor = getCategoryColor(category.name);
           
           return (
             <motion.div
               key={category.slug}
-              className="snap-center shrink-0 w-[82vw] h-[220px] relative rounded-[2rem] p-5 flex flex-col justify-between cursor-pointer shadow-xl overflow-hidden"
+              className="snap-center shrink-0 w-[82vw] h-[240px] relative rounded-[2rem] p-5 flex flex-col justify-between cursor-pointer shadow-2xl overflow-hidden"
               style={{
-                backgroundColor: 'rgba(15,15,20,0.85)',
-                boxShadow: `0 20px 40px -10px rgba(0,0,0,0.8), inset 0 0 0 1px ${neonColor}33, inset 0 0 20px ${neonColor}11`
+                backgroundColor: 'rgba(10,10,15,0.85)',
+                boxShadow: `0 20px 40px -10px rgba(0,0,0,0.8), inset 0 1px 1px rgba(255,255,255,0.3), inset 0 0 20px ${neonColor}33`,
+                border: `1px solid ${neonColor}66`
               }}
+              animate={{ y: [-4, 4, -4] }}
+              transition={{ duration: 4 + Math.random() * 2, repeat: Infinity, ease: "easeInOut" }}
               whileTap={{ scale: 0.95 }}
               onClick={() => setSelectedCategory(category)}
             >
@@ -71,13 +77,16 @@ export default function MobileCategoryCarousel({ categories }: MobileCategoryCar
                 transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
               />
 
-              <div className="absolute inset-0 bg-[url('/noise.png')] opacity-[0.15] mix-blend-overlay z-0 pointer-events-none" />
+              <div className="absolute inset-0 bg-[url('/noise.png')] opacity-20 mix-blend-overlay z-0 pointer-events-none" />
 
               {/* Layer 3: Animated Light Sweep */}
               <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none border-0">
-                <div className="absolute inset-[-100%] w-[300%] h-[300%] animate-[spin_6s_linear_infinite] opacity-20 mix-blend-overlay"
+                <div className="absolute inset-[-100%] w-[300%] h-[300%] animate-[spin_6s_linear_infinite] opacity-40 mix-blend-overlay"
                      style={{ background: `conic-gradient(from 0deg, transparent 0 340deg, ${neonColor} 360deg)` }} />
               </div>
+
+              {/* Cinematic Top Light */}
+              <div className="absolute inset-0 bg-gradient-to-b from-white/10 via-transparent to-transparent opacity-50 mix-blend-overlay pointer-events-none" />
 
               {/* Top Section */}
               <div className="relative z-10 flex items-start justify-between">

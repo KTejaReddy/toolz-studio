@@ -20,12 +20,20 @@ export default function MobileToolCard({ tool }: MobileToolCardProps) {
 
   return (
     <motion.div 
-      className="md:hidden w-full relative flex flex-col bg-[#0a0a0f]/80 backdrop-blur-2xl rounded-[1.5rem] overflow-hidden border border-white/5 shadow-lg mb-4"
+      className="md:hidden w-full relative flex flex-col bg-zinc-950/80 backdrop-blur-2xl rounded-[1.5rem] overflow-hidden shadow-2xl mb-5"
+      style={{
+        border: `1px solid ${colors.from}44`,
+        boxShadow: `0 10px 30px rgba(0,0,0,0.5), inset 0 1px 1px rgba(255,255,255,0.2), inset 0 0 20px ${colors.from}11`
+      }}
       whileTap={{ scale: 0.97 }}
       transition={{ type: "spring", stiffness: 400, damping: 25 }}
     >
-      {/* Background Glow */}
-      <div className={cn("absolute -top-10 -right-10 w-32 h-32 blur-[60px] opacity-20 pointer-events-none", colors.from)} />
+      {/* Background Glow / Soft Gradient */}
+      <div className={cn("absolute inset-0 opacity-20 pointer-events-none mix-blend-screen")} style={{ background: `linear-gradient(135deg, ${colors.from}44, transparent)` }} />
+      <div className={cn("absolute -top-10 -right-10 w-40 h-40 blur-[80px] opacity-30 pointer-events-none", colors.from)} />
+      
+      {/* Cinematic Top Light */}
+      <div className="absolute inset-0 bg-gradient-to-b from-white/10 via-transparent to-transparent opacity-50 mix-blend-overlay pointer-events-none" />
       
       <div className="p-4 flex flex-col h-[220px]">
         {/* Top Section: Logo + Title */}
@@ -85,7 +93,7 @@ export default function MobileToolCard({ tool }: MobileToolCardProps) {
             href={website} 
             target="_blank" 
             rel="noopener noreferrer" 
-            className="flex-1 h-10 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl text-white text-[13px] font-bold flex items-center justify-center gap-2 cursor-pointer transition-colors"
+            className="flex-1 h-11 bg-white/5 hover:bg-white/10 border border-white/20 rounded-[14px] text-white text-[14px] font-bold flex items-center justify-center gap-2 cursor-pointer transition-colors shadow-inner"
           >
             <span>Site</span>
             <ExternalLink className="h-3.5 w-3.5 opacity-70" />
@@ -93,12 +101,13 @@ export default function MobileToolCard({ tool }: MobileToolCardProps) {
           <Link 
             href={`/tool/${slug}`} 
             className={cn(
-              "flex-[1.5] h-10 text-white text-[13px] font-bold rounded-xl flex items-center justify-center gap-2 cursor-pointer shadow-lg bg-gradient-to-r",
-              colors.from, colors.to
+              "flex-[1.5] h-11 text-white text-[14px] font-black rounded-[14px] flex items-center justify-center gap-2 cursor-pointer shadow-[0_10px_20px_rgba(0,0,0,0.4),_inset_0_1px_1px_rgba(255,255,255,0.4)] transition-transform",
+              "bg-gradient-to-r"
             )}
+            style={{ backgroundImage: `linear-gradient(90deg, ${colors.from}, ${colors.to})` }}
           >
             <span>Explore</span>
-            <ArrowRight className="h-3.5 w-3.5" />
+            <ArrowRight className="h-4 w-4 drop-shadow-md" />
           </Link>
         </div>
       </div>

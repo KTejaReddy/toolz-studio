@@ -38,38 +38,60 @@ export default function HomeClient() {
 
   return (
     <div className="space-y-16 md:space-y-32 pb-16 md:pb-32">
-      {/* Dedicated Mobile Hero (App-Like V2) */}
+      {/* Dedicated Mobile Hero (App-Like V3 - Visual Intensity) */}
       {!isSearching && (
-        <div className="md:hidden relative flex flex-col pt-6 pb-2 z-20 overflow-hidden">
-          {/* Ambient Mobile Background */}
-          <div className="absolute inset-0 pointer-events-none z-0">
-            <div className="absolute inset-0 bg-[url('/noise.png')] opacity-10 mix-blend-overlay" />
-            <div className="absolute -top-[20%] -left-[20%] w-[140%] h-[140%] bg-gradient-to-br from-purple-500/10 via-transparent to-pink-500/10 blur-3xl opacity-50 pointer-events-none" />
+        <div className="md:hidden relative flex flex-col pt-6 pb-2 z-20 overflow-hidden min-h-[50vh]">
+          {/* Animated Aurora Mesh Background & Blobs */}
+          <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
+            <div className="absolute inset-0 bg-[url('/noise.png')] opacity-20 mix-blend-overlay z-10" />
+            
+            {/* Orbiting Blobs */}
+            <motion.div 
+              animate={{ rotate: 360, scale: [1, 1.2, 1] }}
+              transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+              className="absolute -top-[10%] -left-[20%] w-[80%] h-[80%] bg-blue-500/30 blur-[60px] rounded-full mix-blend-screen" 
+            />
+            <motion.div 
+              animate={{ rotate: -360, scale: [1, 1.5, 1] }}
+              transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
+              className="absolute top-[20%] -right-[10%] w-[70%] h-[70%] bg-purple-500/30 blur-[60px] rounded-full mix-blend-screen" 
+            />
+            <motion.div 
+              animate={{ x: [0, 50, 0], y: [0, 30, 0] }}
+              transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute -bottom-[20%] left-[10%] w-[90%] h-[60%] bg-emerald-500/20 blur-[70px] rounded-full mix-blend-screen" 
+            />
+
+            {/* Glowing Particles Overlay (using simple radial gradients as stars) */}
+            <div className="absolute inset-0 z-0 bg-[radial-gradient(circle_at_20%_30%,_rgba(255,255,255,0.8)_1px,_transparent_1px),_radial-gradient(circle_at_80%_60%,_rgba(255,255,255,0.6)_1px,_transparent_1px),_radial-gradient(circle_at_50%_10%,_rgba(255,255,255,0.4)_1.5px,_transparent_1.5px)] bg-[length:100px_100px] opacity-30 animate-pulse" />
+            
+            {/* Cinematic light streak */}
+            <div className="absolute top-0 right-0 w-full h-full bg-gradient-to-bl from-white/10 via-transparent to-transparent transform -skew-x-12 translate-x-1/2 mix-blend-overlay" />
           </div>
 
-          <div className="px-6 relative z-10">
+          <div className="px-6 relative z-10 pt-4 flex flex-col items-center text-center">
             <motion.h1 
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              className="text-[42px] font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-br from-white to-zinc-400 mb-2 leading-[1.05]"
+              className="text-[46px] font-black tracking-tighter text-transparent bg-clip-text bg-[length:200%_auto] animate-gradient-x bg-gradient-to-r from-cyan-300 via-purple-400 to-pink-500 mb-2 leading-[1.05] drop-shadow-[0_0_30px_rgba(192,132,252,0.4)]"
             >
-              The AI <br/> Universe
+              THE AI <br/> UNIVERSE
             </motion.h1>
             
             <motion.p
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.1 }}
-              className="text-[15px] text-zinc-400 font-medium tracking-wide mb-6 leading-relaxed pr-8"
+              className="text-[15px] text-zinc-300 font-bold tracking-wide mb-6 leading-relaxed drop-shadow-md"
             >
-              Discover {tools.length} premium AI tools.
+              Discover <span className="text-white drop-shadow-[0_0_10px_white]">{tools.length}</span> premium AI tools.
             </motion.p>
             
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
-              className="w-full sticky top-20 z-50"
+              className="w-full sticky top-20 z-50 mt-2"
             >
               <MobileSearch />
             </motion.div>
