@@ -42,13 +42,13 @@ export default function HomeClient() {
             <span>Enter the Ecosystem</span>
           </motion.div>
           
-          <div className="relative z-10 max-w-5xl mx-auto w-full mb-16 pointer-events-none">
+          <div className="relative z-10 max-w-5xl mx-auto w-full mb-16 pointer-events-none px-4">
             {/* The Center Gravity Well Typography */}
             <motion.h1 
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ duration: 1 }}
-              className="text-6xl md:text-8xl lg:text-[7rem] font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-white via-zinc-200 to-zinc-600 mb-6 leading-[0.9] drop-shadow-[0_0_80px_rgba(255,255,255,0.2)]"
+              className="text-[clamp(4rem,10vw,7rem)] font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-white via-zinc-200 to-zinc-600 mb-6 leading-[0.9] drop-shadow-[0_0_80px_rgba(255,255,255,0.2)]"
             >
               The AI <br/> Universe
             </motion.h1>
@@ -56,7 +56,7 @@ export default function HomeClient() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.5, duration: 1 }}
-              className="text-xl text-zinc-400 font-medium tracking-wide max-w-2xl mx-auto"
+              className="text-[clamp(1rem,3vw,1.25rem)] text-zinc-400 font-medium tracking-wide max-w-2xl mx-auto"
             >
               Explore the world&apos;s most premium collection of {tools.length} futuristic AI tools, organized into flawless sector constellations.
             </motion.p>
@@ -67,11 +67,11 @@ export default function HomeClient() {
             <CategoryGalaxy categories={categories} />
             
             {/* Premium Floating Information Bar directly below Carousel */}
-            <div className="w-full flex justify-center -mt-8 md:-mt-12 relative z-40 pb-12 pointer-events-none">
-              <div className="flex flex-wrap items-center justify-center gap-4 md:gap-8 px-6 md:px-12 py-4 rounded-full bg-[#050508]/80 backdrop-blur-3xl border border-white/10 shadow-[0_30px_60px_rgba(0,0,0,0.8),inset_0_0_0_1px_rgba(255,255,255,0.1)] pointer-events-auto">
+            <div className="w-full flex justify-center -mt-16 sm:-mt-12 md:-mt-12 relative z-40 pb-12 pointer-events-none overflow-visible">
+              <div className="flex flex-nowrap items-center justify-center gap-6 px-12 py-4 rounded-full bg-[#050508]/80 backdrop-blur-3xl border border-white/10 shadow-[0_30px_60px_rgba(0,0,0,0.8),inset_0_0_0_1px_rgba(255,255,255,0.1)] pointer-events-auto scale-[0.6] sm:scale-[0.8] md:scale-100 origin-top">
                 
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center border border-purple-500/30 shadow-[0_0_20px_rgba(168,85,247,0.4)]">
+                <div className="flex items-center gap-3 whitespace-nowrap">
+                  <div className="w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center border border-purple-500/30 shadow-[0_0_20px_rgba(168,85,247,0.4)] shrink-0">
                     <span className="text-purple-400 font-bold text-lg">✓</span>
                   </div>
                   <div className="flex flex-col text-left">
@@ -80,10 +80,10 @@ export default function HomeClient() {
                   </div>
                 </div>
 
-                <div className="hidden md:block w-px h-10 bg-white/10" />
+                <div className="w-px h-10 bg-white/10 shrink-0" />
 
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-blue-500/20 flex items-center justify-center border border-blue-500/30 shadow-[0_0_20px_rgba(59,130,246,0.4)]">
+                <div className="flex items-center gap-3 whitespace-nowrap">
+                  <div className="w-10 h-10 rounded-full bg-blue-500/20 flex items-center justify-center border border-blue-500/30 shadow-[0_0_20px_rgba(59,130,246,0.4)] shrink-0">
                     <span className="text-blue-400 font-bold text-lg">✓</span>
                   </div>
                   <div className="flex flex-col text-left">
@@ -92,10 +92,10 @@ export default function HomeClient() {
                   </div>
                 </div>
 
-                <div className="hidden md:block w-px h-10 bg-white/10" />
+                <div className="w-px h-10 bg-white/10 shrink-0" />
 
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center border border-emerald-500/30 shadow-[0_0_20px_rgba(16,185,129,0.4)]">
+                <div className="flex items-center gap-3 whitespace-nowrap">
+                  <div className="w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center border border-emerald-500/30 shadow-[0_0_20px_rgba(16,185,129,0.4)] shrink-0">
                     <span className="text-emerald-400 font-bold text-lg">✓</span>
                   </div>
                   <div className="flex flex-col text-left">

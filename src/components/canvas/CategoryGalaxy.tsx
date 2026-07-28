@@ -75,7 +75,7 @@ export default function CategoryGalaxy({ categories }: CategoryGalaxyProps) {
 
   return (
     <div 
-      className="w-full h-[600px] md:h-[750px] relative overflow-hidden bg-[#030305] select-none rounded-[3rem] border border-white/5"
+      className="w-full h-[400px] sm:h-[500px] md:h-[650px] lg:h-[750px] relative overflow-hidden bg-[#030305] select-none rounded-[2rem] md:rounded-[3rem] border border-white/5"
       onPointerDown={handlePointerDown}
       onPointerUp={handlePointerUp}
       onPointerLeave={handlePointerUp}
@@ -88,9 +88,9 @@ export default function CategoryGalaxy({ categories }: CategoryGalaxyProps) {
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(20,20,40,0.4)_0%,_rgba(3,3,5,1)_70%)] pointer-events-none" />
       <div className="absolute inset-0 bg-[url('/noise.png')] opacity-20 mix-blend-overlay pointer-events-none" />
       
-      {/* 3D Perspective Container */}
+      {/* 3D Perspective Container - Scaled proportionally per breakpoint */}
       <div 
-        className="absolute inset-0 flex items-center justify-center pointer-events-none"
+        className="absolute inset-0 flex items-center justify-center pointer-events-none scale-[0.6] sm:scale-[0.75] md:scale-[0.85] lg:scale-100 transition-transform duration-500"
         style={{ perspective: '1000px', transformStyle: 'preserve-3d' }}
       >
         {/* Simulated 3D Floor Reflection / Ambient Occlusion */}
@@ -241,21 +241,21 @@ export default function CategoryGalaxy({ categories }: CategoryGalaxyProps) {
       </div>
       
       {/* Premium Circular Glass Navigation Buttons */}
-      <div className="absolute inset-y-0 left-4 md:left-12 flex items-center pointer-events-none z-50">
+      <div className="absolute inset-y-0 left-2 sm:left-4 md:left-12 flex items-center pointer-events-none z-50">
         <button 
           onClick={(e) => { e.stopPropagation(); prev(); }}
-          className="w-16 h-16 rounded-full bg-white/5 backdrop-blur-3xl border border-white/10 flex items-center justify-center text-white/80 hover:text-white hover:bg-white/10 hover:scale-110 active:scale-95 transition-all duration-300 pointer-events-auto shadow-[0_0_40px_rgba(0,0,0,0.5)] hover:shadow-[0_0_30px_rgba(255,255,255,0.2)]"
+          className="w-12 h-12 md:w-16 md:h-16 rounded-full bg-white/5 backdrop-blur-3xl border border-white/10 flex items-center justify-center text-white/80 hover:text-white hover:bg-white/10 hover:scale-110 active:scale-95 transition-all duration-300 pointer-events-auto shadow-[0_0_40px_rgba(0,0,0,0.5)] hover:shadow-[0_0_30px_rgba(255,255,255,0.2)]"
         >
-          <ChevronLeft className="w-8 h-8" />
+          <ChevronLeft className="w-6 h-6 md:w-8 md:h-8" />
         </button>
       </div>
 
-      <div className="absolute inset-y-0 right-4 md:right-12 flex items-center pointer-events-none z-50">
+      <div className="absolute inset-y-0 right-2 sm:right-4 md:right-12 flex items-center pointer-events-none z-50">
         <button 
           onClick={(e) => { e.stopPropagation(); next(); }}
-          className="w-16 h-16 rounded-full bg-white/5 backdrop-blur-3xl border border-white/10 flex items-center justify-center text-white/80 hover:text-white hover:bg-white/10 hover:scale-110 active:scale-95 transition-all duration-300 pointer-events-auto shadow-[0_0_40px_rgba(0,0,0,0.5)] hover:shadow-[0_0_30px_rgba(255,255,255,0.2)]"
+          className="w-12 h-12 md:w-16 md:h-16 rounded-full bg-white/5 backdrop-blur-3xl border border-white/10 flex items-center justify-center text-white/80 hover:text-white hover:bg-white/10 hover:scale-110 active:scale-95 transition-all duration-300 pointer-events-auto shadow-[0_0_40px_rgba(0,0,0,0.5)] hover:shadow-[0_0_30px_rgba(255,255,255,0.2)]"
         >
-          <ChevronRight className="w-8 h-8" />
+          <ChevronRight className="w-6 h-6 md:w-8 md:h-8" />
         </button>
       </div>
     </div>
