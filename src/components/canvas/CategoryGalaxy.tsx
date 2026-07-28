@@ -146,31 +146,34 @@ export default function CategoryGalaxy({ categories }: CategoryGalaxyProps) {
                 exit={{ opacity: 0, scale: 0.5 }}
                 transition={{
                   type: "spring",
-                  stiffness: 120,
-                  damping: 24,
+                  stiffness: 140,
+                  damping: 20,
                   mass: 0.8
                 }}
                 className={`absolute w-[340px] h-[520px] pointer-events-auto cursor-pointer ${shape.class}`}
                 style={{
                   clipPath: shape.clip || 'none',
-                  backdropFilter: 'blur(30px)',
-                  WebkitBackdropFilter: 'blur(30px)',
-                  backgroundColor: 'rgba(255, 255, 255, 0.02)',
+                  backdropFilter: 'blur(40px) saturate(180%)',
+                  WebkitBackdropFilter: 'blur(40px) saturate(180%)',
+                  backgroundColor: diff === 0 ? 'rgba(255, 255, 255, 0.08)' : 'rgba(255, 255, 255, 0.03)',
+                  border: shape.clip ? 'none' : `1px solid ${diff === 0 ? neonColor + 'aa' : 'rgba(255,255,255,0.1)'}`,
+                  // Use inset shadow for inner glow and border effect on clip-path shapes
                   boxShadow: diff === 0 
-                    ? `0 30px 60px -12px rgba(0,0,0,0.8), inset 0 0 120px ${neonColor}15, inset 0 0 0 1px ${neonColor}55`
-                    : `0 20px 40px -10px rgba(0,0,0,0.8), inset 0 0 0 1px rgba(255,255,255,0.1)`,
+                    ? `inset 0 0 150px ${neonColor}33, inset 0 0 0 2px ${neonColor}aa, 0 30px 60px -12px rgba(0,0,0,0.9)`
+                    : `inset 0 0 40px ${neonColor}11, inset 0 0 0 1px rgba(255,255,255,0.2), 0 20px 40px -10px rgba(0,0,0,0.8)`,
+                  filter: diff === 0 ? `drop-shadow(0 0 30px ${neonColor}66)` : `drop-shadow(0 0 10px rgba(0,0,0,0.5))`
                 }}
                 onClick={() => {
                   if (diff === 0) router.push(`/category/${category.slug}`);
                   else setActiveIndex(index);
                 }}
-                whileHover={diff === 0 ? { y: -10, boxShadow: `0 40px 80px -12px rgba(0,0,0,0.9), inset 0 0 150px ${neonColor}25, inset 0 0 0 1px ${neonColor}` } : {}}
+                whileHover={diff === 0 ? { y: -15, scale: 1.02, filter: `drop-shadow(0 0 50px ${neonColor})`, boxShadow: `inset 0 0 200px ${neonColor}55, inset 0 0 0 3px ${neonColor}, 0 40px 80px -12px rgba(0,0,0,1)` } : {}}
               >
-                {/* Internal Glow Gradient */}
+                {/* Intense Internal Glow Gradient */}
                 <div 
-                  className="absolute inset-0 opacity-20 pointer-events-none"
+                  className="absolute inset-0 opacity-60 pointer-events-none"
                   style={{
-                    background: `radial-gradient(circle at 50% 0%, ${neonColor} 0%, transparent 70%)`
+                    background: `radial-gradient(ellipse at 50% -20%, ${neonColor} 0%, transparent 70%)`
                   }}
                 />
 
@@ -182,18 +185,18 @@ export default function CategoryGalaxy({ categories }: CategoryGalaxyProps) {
                       className="w-28 h-28 mb-8 flex items-center justify-center font-black text-4xl text-white transition-all duration-500 relative"
                       style={{
                         clipPath: 'polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)',
-                        backgroundColor: `${neonColor}33`,
-                        boxShadow: diff === 0 ? `0 0 40px ${neonColor}66` : 'none'
+                        background: `linear-gradient(135deg, ${neonColor}aa 0%, ${neonColor}22 100%)`,
+                        boxShadow: diff === 0 ? `0 0 80px ${neonColor}` : 'none'
                       }}
                     >
                       <div 
-                        className="absolute inset-[2px] flex items-center justify-center"
+                        className="absolute inset-[3px] flex items-center justify-center"
                         style={{
                           clipPath: 'polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)',
-                          backgroundColor: '#0a0a0e'
+                          background: 'linear-gradient(180deg, rgba(255,255,255,0.1) 0%, rgba(10,10,14,0.9) 100%)'
                         }}
                       >
-                        <span style={{ textShadow: `0 0 20px ${neonColor}` }}>
+                        <span style={{ textShadow: `0 0 30px ${neonColor}, 0 0 10px ${neonColor}` }}>
                           {category.name.substring(0, 2).toUpperCase()}
                         </span>
                       </div>
@@ -207,14 +210,15 @@ export default function CategoryGalaxy({ categories }: CategoryGalaxyProps) {
                   {/* Tool Count Badge */}
                   <div className="w-full flex justify-center pb-2">
                     <div 
-                      className="flex items-center gap-2.5 px-5 py-2.5 rounded-full border backdrop-blur-xl transition-all duration-500"
+                      className="flex items-center gap-2.5 px-6 py-3 rounded-full border backdrop-blur-2xl transition-all duration-500 shadow-xl"
                       style={{ 
-                        backgroundColor: `${neonColor}15`,
-                        borderColor: `${neonColor}44`
+                        backgroundColor: `${neonColor}22`,
+                        borderColor: `${neonColor}88`,
+                        boxShadow: diff === 0 ? `0 0 30px ${neonColor}44, inset 0 0 20px ${neonColor}22` : 'none'
                       }}
                     >
-                      <span className="w-2.5 h-2.5 rounded-full shadow-[0_0_10px_currentColor]" style={{ backgroundColor: neonColor }} />
-                      <span className="text-white text-xs font-bold uppercase tracking-widest">{category.toolsCount} Tools</span>
+                      <span className="w-3 h-3 rounded-full shadow-[0_0_15px_currentColor]" style={{ backgroundColor: neonColor }} />
+                      <span className="text-white text-xs font-black uppercase tracking-[0.2em]">{category.toolsCount} Tools</span>
                     </div>
                   </div>
                   
