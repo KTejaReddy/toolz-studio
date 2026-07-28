@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Search, Mic, SlidersHorizontal } from 'lucide-react';
+import { Search } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useRouter } from 'next/navigation';
 import { cn } from '@/lib/utils';
@@ -57,17 +57,6 @@ export default function MobileSearch() {
           className="relative z-10 flex-1 h-full bg-transparent border-none outline-none text-white placeholder:text-zinc-500 font-bold px-3 text-[16px] tracking-wide"
         />
 
-        <div className="relative z-10 flex items-center gap-1 pr-3">
-          <button type="button" className="p-2 text-zinc-400 hover:text-white transition-colors active:scale-90 group relative">
-            {isFocused && <div className="absolute inset-0 bg-purple-500/20 rounded-full blur-md animate-pulse" />}
-            <Mic className={cn("w-5 h-5 relative z-10 transition-colors", isFocused ? "text-purple-400" : "")} />
-          </button>
-          <div className="w-px h-6 bg-white/10 mx-1" />
-          <button type="button" className="p-2 text-zinc-400 hover:text-white transition-colors active:scale-90 group relative">
-            {isFocused && <div className="absolute inset-0 bg-pink-500/20 rounded-full blur-md animate-pulse" />}
-            <SlidersHorizontal className={cn("w-5 h-5 relative z-10 transition-colors", isFocused ? "text-pink-400" : "")} />
-          </button>
-        </div>
       </motion.div>
     </form>
   );

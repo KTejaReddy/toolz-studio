@@ -3,7 +3,7 @@ import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
 import Navbar from '@/components/Navbar';
 import MobileNavbar from '@/components/MobileNavbar';
-import BottomNavigation from '@/components/BottomNavigation';
+
 import Footer from '@/components/Footer';
 import GlobalLoader from '@/components/GlobalLoader';
 import { Suspense } from 'react';
@@ -61,7 +61,6 @@ export default function RootLayout({
         </main>
         
         <Footer />
-        <BottomNavigation />
       </body>
     </html>
   );

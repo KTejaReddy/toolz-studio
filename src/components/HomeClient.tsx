@@ -36,7 +36,7 @@ export default function HomeClient() {
   }, [categories]);
 
   return (
-    <div className="space-y-10 md:space-y-32 pb-16 md:pb-32">
+    <div className="space-y-10 md:space-y-32 pb-8 md:pb-32">
       {/* Dedicated Mobile Hero (App-Like V3 - Visual Intensity) */}
       {!isSearching && (
         <div className="md:hidden relative flex flex-col pt-6 pb-2 z-20 overflow-hidden min-h-[50vh]">
