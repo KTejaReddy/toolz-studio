@@ -5,7 +5,6 @@ import { useSearchParams } from 'next/navigation';
 import data from '@/data/tools-data.json';
 import CategoryGalaxy from './canvas/CategoryGalaxy';
 import ToolCard from './ToolCard';
-import MobileToolCard from './MobileToolCard';
 import MobileCategoryCarousel from './MobileCategoryCarousel';
 import MobileSearch from './MobileSearch';
 import MobileFeaturedCategory from './MobileFeaturedCategory';
@@ -191,12 +190,7 @@ export default function HomeClient() {
             <div className="w-[92%] md:w-full mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8">
               {filteredTools.map((tool, index) => (
                 <div key={tool.slug}>
-                  <div className="hidden md:block">
-                    <ToolCard tool={tool} index={index} />
-                  </div>
-                  <div className="block md:hidden">
-                    <MobileToolCard tool={tool} />
-                  </div>
+                  <ToolCard tool={tool} index={index} />
                 </div>
               ))}
             </div>
@@ -223,12 +217,7 @@ export default function HomeClient() {
               <div className="w-[92%] md:w-full mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8 pb-20 md:pb-0">
                 {tools.map((tool, index) => (
                   <div key={tool.slug}>
-                    <div className="hidden md:block">
-                      <ToolCard tool={tool} index={index} />
-                    </div>
-                    <div className="block md:hidden">
-                      <MobileToolCard tool={tool} />
-                    </div>
+                    <ToolCard tool={tool} index={index} />
                   </div>
                 ))}
               </div>
