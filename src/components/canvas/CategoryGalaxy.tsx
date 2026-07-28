@@ -122,13 +122,13 @@ export default function CategoryGalaxy({ categories }: CategoryGalaxyProps) {
             if (diff === 0) {
               transform = { x: 0, z: 50, rotateY: 0, scale: 1.1, opacity: 1 };
             } else if (diff === 1) {
-              transform = { x: 380, z: -150, rotateY: -35, scale: 0.8, opacity: 0.5 };
+              transform = { x: 380, z: -150, rotateY: -35, scale: 0.85, opacity: 0.85 };
             } else if (diff === -1) {
-              transform = { x: -380, z: -150, rotateY: 35, scale: 0.8, opacity: 0.5 };
+              transform = { x: -380, z: -150, rotateY: 35, scale: 0.85, opacity: 0.85 };
             } else if (diff === 2) {
-              transform = { x: 680, z: -400, rotateY: -45, scale: 0.6, opacity: 0.2 };
+              transform = { x: 680, z: -400, rotateY: -45, scale: 0.7, opacity: 0.5 };
             } else if (diff === -2) {
-              transform = { x: -680, z: -400, rotateY: 45, scale: 0.6, opacity: 0.2 };
+              transform = { x: -680, z: -400, rotateY: 45, scale: 0.7, opacity: 0.5 };
             }
 
             // Staggered Z-Index to prevent overlapping clipping
@@ -156,27 +156,35 @@ export default function CategoryGalaxy({ categories }: CategoryGalaxyProps) {
                 className={`absolute w-[340px] h-[520px] pointer-events-auto cursor-pointer ${shape.class}`}
                 style={{
                   clipPath: shape.clip || 'none',
-                  backdropFilter: diff === 0 ? 'blur(40px) saturate(200%)' : 'blur(10px) saturate(100%)',
-                  WebkitBackdropFilter: diff === 0 ? 'blur(40px) saturate(200%)' : 'blur(10px) saturate(100%)',
-                  backgroundColor: diff === 0 ? 'rgba(255, 255, 255, 0.08)' : 'rgba(255, 255, 255, 0.02)',
-                  border: shape.clip ? 'none' : `1px solid ${diff === 0 ? neonColor + 'dd' : 'rgba(255,255,255,0.05)'}`,
+                  backdropFilter: diff === 0 ? 'blur(30px) saturate(150%)' : 'blur(15px) saturate(120%)',
+                  WebkitBackdropFilter: diff === 0 ? 'blur(30px) saturate(150%)' : 'blur(15px) saturate(120%)',
+                  backgroundColor: diff === 0 ? 'rgba(10, 10, 15, 0.4)' : 'rgba(10, 10, 15, 0.6)',
+                  border: shape.clip ? 'none' : `1px solid ${diff === 0 ? neonColor : 'rgba(255,255,255,0.1)'}`,
                   // Use inset shadow for inner glow and border effect on clip-path shapes
                   boxShadow: diff === 0 
-                    ? `inset 0 0 150px ${neonColor}44, inset 0 0 0 2px ${neonColor}dd, 0 40px 80px -15px rgba(0,0,0,1)`
-                    : `inset 0 0 40px ${neonColor}05, inset 0 0 0 1px rgba(255,255,255,0.05), 0 20px 40px -10px rgba(0,0,0,0.8)`,
-                  filter: diff === 0 ? `drop-shadow(0 0 40px ${neonColor}88)` : `drop-shadow(0 0 10px rgba(0,0,0,0.8))`
+                    ? `inset 0 0 0 2px ${neonColor}, inset 0 0 60px ${neonColor}44, 0 40px 80px -15px rgba(0,0,0,1)`
+                    : `inset 0 0 0 1px rgba(255,255,255,0.1), inset 0 0 20px ${neonColor}11, 0 20px 40px -10px rgba(0,0,0,0.8)`,
+                  filter: diff === 0 ? `drop-shadow(0 0 30px ${neonColor}88)` : `drop-shadow(0 0 10px rgba(0,0,0,0.8))`
                 }}
                 onClick={() => {
                   if (diff === 0) router.push(`/category/${category.slug}`);
                   else setActiveIndex(index);
                 }}
-                whileHover={diff === 0 ? { y: -20, scale: 1.15, filter: `drop-shadow(0 0 70px ${neonColor})`, boxShadow: `inset 0 0 200px ${neonColor}66, inset 0 0 0 3px ${neonColor}, 0 50px 100px -10px rgba(0,0,0,1)` } : {}}
+                whileHover={diff === 0 ? { y: -15, scale: 1.13, filter: `drop-shadow(0 0 50px ${neonColor})`, boxShadow: `inset 0 0 0 3px ${neonColor}, inset 0 0 100px ${neonColor}66, 0 50px 100px -10px rgba(0,0,0,1)` } : {}}
               >
+                {/* Premium Glass Reflection */}
+                <div 
+                  className="absolute inset-0 pointer-events-none opacity-50 mix-blend-overlay"
+                  style={{
+                    background: 'linear-gradient(135deg, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0) 40%, rgba(255,255,255,0) 100%)'
+                  }}
+                />
+                
                 {/* Intense Internal Glow Gradient */}
                 <div 
-                  className="absolute inset-0 opacity-60 pointer-events-none"
+                  className="absolute inset-0 pointer-events-none opacity-40 mix-blend-screen"
                   style={{
-                    background: `radial-gradient(ellipse at 50% -20%, ${neonColor} 0%, transparent 70%)`
+                    background: `radial-gradient(circle at 50% 0%, ${neonColor} 0%, transparent 60%)`
                   }}
                 />
 
@@ -188,18 +196,18 @@ export default function CategoryGalaxy({ categories }: CategoryGalaxyProps) {
                       className="w-28 h-28 mb-8 flex items-center justify-center font-black text-4xl text-white transition-all duration-500 relative"
                       style={{
                         clipPath: 'polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)',
-                        background: `linear-gradient(135deg, ${neonColor}aa 0%, ${neonColor}22 100%)`,
-                        boxShadow: diff === 0 ? `0 0 80px ${neonColor}` : 'none'
+                        background: diff === 0 ? `linear-gradient(135deg, ${neonColor} 0%, ${neonColor}66 100%)` : `linear-gradient(135deg, ${neonColor}66 0%, ${neonColor}22 100%)`,
+                        boxShadow: diff === 0 ? `0 0 60px ${neonColor}88` : 'none'
                       }}
                     >
                       <div 
                         className="absolute inset-[3px] flex items-center justify-center"
                         style={{
                           clipPath: 'polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)',
-                          background: 'linear-gradient(180deg, rgba(255,255,255,0.1) 0%, rgba(10,10,14,0.9) 100%)'
+                          background: 'linear-gradient(180deg, rgba(20,20,25,0.95) 0%, rgba(5,5,8,1) 100%)'
                         }}
                       >
-                        <span style={{ textShadow: `0 0 30px ${neonColor}, 0 0 10px ${neonColor}` }}>
+                        <span className="text-white drop-shadow-md">
                           {category.name.substring(0, 2).toUpperCase()}
                         </span>
                       </div>
