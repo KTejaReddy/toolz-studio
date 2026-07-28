@@ -91,8 +91,11 @@ export default function CategoryGalaxy({ categories }: CategoryGalaxyProps) {
       {/* 3D Perspective Container */}
       <div 
         className="absolute inset-0 flex items-center justify-center pointer-events-none"
-        style={{ perspective: '1600px', transformStyle: 'preserve-3d' }}
+        style={{ perspective: '1000px', transformStyle: 'preserve-3d' }}
       >
+        {/* Simulated 3D Floor Reflection / Ambient Occlusion */}
+        <div className="absolute top-[80%] left-1/2 -translate-x-1/2 w-[800px] h-[200px] bg-black/60 blur-[60px] rounded-full pointer-events-none transform rotate-x-[75deg]" />
+        
         <AnimatePresence initial={false}>
           {categories.map((category, index) => {
             // Circular Difference Logic
@@ -117,15 +120,15 @@ export default function CategoryGalaxy({ categories }: CategoryGalaxyProps) {
             };
 
             if (diff === 0) {
-              transform = { x: 0, z: 0, rotateY: 0, scale: 1, opacity: 1 };
+              transform = { x: 0, z: 50, rotateY: 0, scale: 1.1, opacity: 1 };
             } else if (diff === 1) {
-              transform = { x: 340, z: -150, rotateY: -18, scale: 0.85, opacity: 0.8 };
+              transform = { x: 380, z: -150, rotateY: -35, scale: 0.8, opacity: 0.5 };
             } else if (diff === -1) {
-              transform = { x: -340, z: -150, rotateY: 18, scale: 0.85, opacity: 0.8 };
+              transform = { x: -380, z: -150, rotateY: 35, scale: 0.8, opacity: 0.5 };
             } else if (diff === 2) {
-              transform = { x: 620, z: -300, rotateY: -28, scale: 0.7, opacity: 0.5 };
+              transform = { x: 680, z: -400, rotateY: -45, scale: 0.6, opacity: 0.2 };
             } else if (diff === -2) {
-              transform = { x: -620, z: -300, rotateY: 28, scale: 0.7, opacity: 0.5 };
+              transform = { x: -680, z: -400, rotateY: 45, scale: 0.6, opacity: 0.2 };
             }
 
             // Staggered Z-Index to prevent overlapping clipping
@@ -153,21 +156,21 @@ export default function CategoryGalaxy({ categories }: CategoryGalaxyProps) {
                 className={`absolute w-[340px] h-[520px] pointer-events-auto cursor-pointer ${shape.class}`}
                 style={{
                   clipPath: shape.clip || 'none',
-                  backdropFilter: 'blur(40px) saturate(180%)',
-                  WebkitBackdropFilter: 'blur(40px) saturate(180%)',
-                  backgroundColor: diff === 0 ? 'rgba(255, 255, 255, 0.08)' : 'rgba(255, 255, 255, 0.03)',
-                  border: shape.clip ? 'none' : `1px solid ${diff === 0 ? neonColor + 'aa' : 'rgba(255,255,255,0.1)'}`,
+                  backdropFilter: diff === 0 ? 'blur(40px) saturate(200%)' : 'blur(10px) saturate(100%)',
+                  WebkitBackdropFilter: diff === 0 ? 'blur(40px) saturate(200%)' : 'blur(10px) saturate(100%)',
+                  backgroundColor: diff === 0 ? 'rgba(255, 255, 255, 0.08)' : 'rgba(255, 255, 255, 0.02)',
+                  border: shape.clip ? 'none' : `1px solid ${diff === 0 ? neonColor + 'dd' : 'rgba(255,255,255,0.05)'}`,
                   // Use inset shadow for inner glow and border effect on clip-path shapes
                   boxShadow: diff === 0 
-                    ? `inset 0 0 150px ${neonColor}33, inset 0 0 0 2px ${neonColor}aa, 0 30px 60px -12px rgba(0,0,0,0.9)`
-                    : `inset 0 0 40px ${neonColor}11, inset 0 0 0 1px rgba(255,255,255,0.2), 0 20px 40px -10px rgba(0,0,0,0.8)`,
-                  filter: diff === 0 ? `drop-shadow(0 0 30px ${neonColor}66)` : `drop-shadow(0 0 10px rgba(0,0,0,0.5))`
+                    ? `inset 0 0 150px ${neonColor}44, inset 0 0 0 2px ${neonColor}dd, 0 40px 80px -15px rgba(0,0,0,1)`
+                    : `inset 0 0 40px ${neonColor}05, inset 0 0 0 1px rgba(255,255,255,0.05), 0 20px 40px -10px rgba(0,0,0,0.8)`,
+                  filter: diff === 0 ? `drop-shadow(0 0 40px ${neonColor}88)` : `drop-shadow(0 0 10px rgba(0,0,0,0.8))`
                 }}
                 onClick={() => {
                   if (diff === 0) router.push(`/category/${category.slug}`);
                   else setActiveIndex(index);
                 }}
-                whileHover={diff === 0 ? { y: -15, scale: 1.02, filter: `drop-shadow(0 0 50px ${neonColor})`, boxShadow: `inset 0 0 200px ${neonColor}55, inset 0 0 0 3px ${neonColor}, 0 40px 80px -12px rgba(0,0,0,1)` } : {}}
+                whileHover={diff === 0 ? { y: -20, scale: 1.15, filter: `drop-shadow(0 0 70px ${neonColor})`, boxShadow: `inset 0 0 200px ${neonColor}66, inset 0 0 0 3px ${neonColor}, 0 50px 100px -10px rgba(0,0,0,1)` } : {}}
               >
                 {/* Intense Internal Glow Gradient */}
                 <div 
