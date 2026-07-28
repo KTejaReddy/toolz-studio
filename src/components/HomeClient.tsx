@@ -5,6 +5,9 @@ import { useSearchParams } from 'next/navigation';
 import data from '@/data/tools-data.json';
 import CategoryGalaxy from './canvas/CategoryGalaxy';
 import ToolCard from './ToolCard';
+import MobileToolCard from './MobileToolCard';
+import MobileCategoryCarousel from './MobileCategoryCarousel';
+import GlobalSearch from './GlobalSearch';
 import { Search, Sparkles } from 'lucide-react';
 import { motion } from 'framer-motion';
 
@@ -29,38 +32,56 @@ export default function HomeClient() {
 
   return (
     <div className="space-y-16 md:space-y-32 pb-16 md:pb-32">
-      {/* Massive Hero Section */}
+      {/* Dedicated Mobile Hero (App-Like) */}
       {!isSearching && (
-        <div className="relative flex flex-col items-center justify-center text-center mt-6 md:mt-12 pb-12 md:pb-20 overflow-visible z-20">
-          
+        <div className="md:hidden relative flex flex-col px-6 pt-24 pb-8 min-h-[60vh] z-20">
           <motion.div 
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="inline-flex items-center gap-3 px-6 py-2 rounded-full bg-white/5 border border-white/10 text-white text-sm font-bold tracking-widest uppercase mb-12 shadow-[0_0_30px_rgba(255,255,255,0.1)] backdrop-blur-md z-10 relative pointer-events-auto"
+            className="mb-4"
           >
-            <Sparkles className="w-4 h-4 text-purple-400" />
-            <span>Enter the Ecosystem</span>
+            <span className="px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-white text-[11px] font-bold tracking-widest uppercase shadow-[0_0_20px_rgba(255,255,255,0.05)] backdrop-blur-md">
+              Discover 317+ Tools
+            </span>
           </motion.div>
           
-          <div className="relative z-10 max-w-5xl mx-auto w-full mb-10 md:mb-16 pointer-events-none px-4">
-            {/* The Center Gravity Well Typography */}
-            <motion.h1 
-              initial={{ scale: 0.9, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ duration: 1 }}
-              className="text-[clamp(48px,8vw,96px)] lg:text-[7rem] font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-white via-zinc-200 to-zinc-600 mb-4 md:mb-6 leading-[0.95] md:leading-[0.9] drop-shadow-[0_0_80px_rgba(255,255,255,0.2)]"
-            >
-              The AI <br/> Universe
-            </motion.h1>
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.5, duration: 1 }}
-              className="text-[clamp(15px,3vw,20px)] text-zinc-400 font-medium tracking-wide max-w-2xl mx-auto"
-            >
-              Explore the world&apos;s most premium collection of {tools.length} futuristic AI tools, organized into flawless sector constellations.
-            </motion.p>
-          </div>
+          <motion.h1 
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1 }}
+            className="text-[40px] font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-br from-white to-zinc-500 mb-3 leading-[1.1]"
+          >
+            The AI <br/> Universe
+          </motion.h1>
+          
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.2 }}
+            className="text-[16px] text-zinc-400 font-medium tracking-wide mb-8 leading-relaxed pr-8"
+          >
+            Explore the world&apos;s most premium collection of futuristic AI tools.
+          </motion.p>
+          
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3 }}
+            className="w-full sticky top-20 z-50 drop-shadow-[0_20px_40px_rgba(0,0,0,0.5)]"
+          >
+            <GlobalSearch isMobile={true} />
+          </motion.div>
+        </div>
+      )}
+
+      {/* Mobile Category Snap Carousel */}
+      {!isSearching && (
+        <MobileCategoryCarousel categories={categories} />
+      )}
+
+      {/* Massive Desktop Hero Section */}
+      {!isSearching && (
+        <div className="hidden md:flex relative flex-col items-center justify-center text-center mt-12 pb-20 overflow-visible z-20">
 
           {/* Premium Cover Flow Carousel as the Hero Centerpiece */}
           <div className="w-full relative z-30">
@@ -129,11 +150,15 @@ export default function HomeClient() {
                 </p>
               </div>
             </div>
-            {/* Unified Grid for Search Results */}
-            <div className="w-[92%] md:w-full mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+            <div className="w-[92%] md:w-full mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8">
               {filteredTools.map((tool, index) => (
                 <div key={tool.slug}>
-                  <ToolCard tool={tool} index={index} />
+                  <div className="hidden md:block">
+                    <ToolCard tool={tool} index={index} />
+                  </div>
+                  <div className="block md:hidden">
+                    <MobileToolCard tool={tool} />
+                  </div>
                 </div>
               ))}
             </div>
@@ -157,10 +182,15 @@ export default function HomeClient() {
                 </p>
               </div>
               
-              <div className="w-[92%] md:w-full mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+              <div className="w-[92%] md:w-full mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8 pb-20 md:pb-0">
                 {tools.map((tool, index) => (
                   <div key={tool.slug}>
-                    <ToolCard tool={tool} index={index} />
+                    <div className="hidden md:block">
+                      <ToolCard tool={tool} index={index} />
+                    </div>
+                    <div className="block md:hidden">
+                      <MobileToolCard tool={tool} />
+                    </div>
                   </div>
                 ))}
               </div>
