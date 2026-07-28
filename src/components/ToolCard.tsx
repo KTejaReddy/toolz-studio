@@ -37,10 +37,10 @@ export default function ToolCard({ tool, index = 0 }: ToolCardProps) {
       {/* Intense Glowing Aura - Constantly Visible */}
       <div 
         className={cn(
-          "absolute -inset-2 opacity-50 group-hover:opacity-100 transition-opacity duration-500 blur-xl pointer-events-none z-0",
+          "absolute -inset-2 opacity-20 group-hover:opacity-40 transition-opacity duration-500 pointer-events-none z-0",
           "bg-gradient-to-br", colors.from, colors.to
         )}
-        style={{ clipPath: shape }}
+        style={{ clipPath: shape, transform: 'scale(1.05)' }}
       />
 
       <div 
@@ -62,7 +62,7 @@ export default function ToolCard({ tool, index = 0 }: ToolCardProps) {
         {/* Card Header */}
         <div className="p-6 pb-4 flex flex-row items-start gap-4">
           <div className="relative shrink-0">
-            <div className={cn("absolute inset-0 opacity-0 group-hover:opacity-80 blur-md transition-opacity duration-300 bg-gradient-to-br", colors.from, colors.to)} style={{ clipPath: "polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)" }} />
+            <div className={cn("absolute inset-0 opacity-0 group-hover:opacity-40 transition-opacity duration-300 bg-gradient-to-br", colors.from, colors.to)} style={{ clipPath: "polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)", transform: 'scale(1.1)' }} />
             
             {(!logo || imgError) ? (
               <div 

@@ -37,7 +37,7 @@ export default function ToolPlanet({ tool, size = 'md', orbitDelay = 0 }: ToolPl
         className={`relative rounded-full flex flex-col items-center justify-center p-4 transition-transform hover:scale-110 shadow-2xl ${sizeClasses[size]}`}
       >
         {/* Planet Atmosphere Glow */}
-        <div className={`absolute inset-0 rounded-full bg-gradient-to-br ${colors.from} ${colors.to} opacity-40 blur-xl group-hover:opacity-80 transition-opacity duration-500`} />
+        <div className={`absolute inset-0 rounded-full bg-gradient-to-br ${colors.from} ${colors.to} opacity-20 group-hover:opacity-40 transition-opacity duration-500`} style={{ transform: 'scale(1.2)' }} />
         
         {/* Planet Surface */}
         <div className={`absolute inset-0 rounded-full bg-gradient-to-tr ${colors.from} to-zinc-950 opacity-90 border border-white/20 shadow-[inset_0_0_20px_rgba(255,255,255,0.2)] overflow-hidden`}>
