@@ -45,9 +45,9 @@ export default function CategoryClient({ categoryName, tools }: CategoryClientPr
           {filteredTools.length} {filteredTools.length === 1 ? 'Entity' : 'Entities'} Discovered
         </div>
         
-        <div className="columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-8 space-y-8">
+        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 md:gap-8">
           {filteredTools.map((tool, index) => (
-            <div key={tool.slug} className="break-inside-avoid">
+            <div key={tool.slug}>
               <ToolCard tool={tool} index={index} />
             </div>
           ))}

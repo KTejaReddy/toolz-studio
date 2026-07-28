@@ -36,7 +36,7 @@ export default function HomeClient() {
   }, [categories]);
 
   return (
-    <div className="space-y-16 md:space-y-32 pb-16 md:pb-32">
+    <div className="space-y-10 md:space-y-32 pb-16 md:pb-32">
       {/* Dedicated Mobile Hero (App-Like V3 - Visual Intensity) */}
       {!isSearching && (
         <div className="md:hidden relative flex flex-col pt-6 pb-2 z-20 overflow-hidden min-h-[50vh]">
@@ -187,7 +187,7 @@ export default function HomeClient() {
                 </p>
               </div>
             </div>
-            <div className="w-[92%] md:w-full mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8">
+            <div className="px-3 md:px-0 grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-8">
               {filteredTools.map((tool, index) => (
                 <div key={tool.slug}>
                   <ToolCard tool={tool} index={index} />
@@ -201,7 +201,7 @@ export default function HomeClient() {
 
             <div className="space-y-16 relative">
               
-              <div className="text-center mb-16 md:mb-24 relative px-4">
+              <div className="text-center mb-8 md:mb-24 relative px-4">
                 
                 <h2 className="relative text-[clamp(26px,6vw,48px)] md:text-[5rem] font-black text-transparent bg-clip-text bg-gradient-to-r from-pink-400 via-purple-400 to-indigo-400 mb-4 md:mb-6 drop-shadow-[0_0_20px_rgba(236,72,153,0.5)] leading-tight">
                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-blue-500 to-purple-600">
@@ -214,7 +214,7 @@ export default function HomeClient() {
                 </p>
               </div>
               
-              <div className="w-[92%] md:w-full mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8 pb-20 md:pb-0">
+              <div className="px-3 md:px-0 grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-8 pb-20 md:pb-0">
                 {tools.map((tool, index) => (
                   <div key={tool.slug}>
                     <ToolCard tool={tool} index={index} />
