@@ -3,7 +3,7 @@
 import React, { useMemo } from 'react';
 import { useSearchParams } from 'next/navigation';
 import data from '@/data/tools-data.json';
-import CategoryGrid from './CategoryGrid';
+import CategoryGalaxy from './canvas/CategoryGalaxy';
 import ToolCard from './ToolCard';
 import HeroCanvas from './canvas/HeroCanvas';
 import { Search, Sparkles } from 'lucide-react';
@@ -101,7 +101,7 @@ export default function HomeClient() {
                   Explore specialized domains across the ecosystem.
                 </p>
               </div>
-              <CategoryGrid categories={categories} />
+              <CategoryGalaxy categories={categories} />
             </div>
 
             {/* Huge Wave Divider */}
