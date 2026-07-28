@@ -4,7 +4,6 @@ import './globals.css';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import GlobalLoader from '@/components/GlobalLoader';
-import UniverseCanvas from '@/components/canvas/UniverseCanvas';
 import { Suspense } from 'react';
 
 const geistSans = Geist({
@@ -41,10 +40,8 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased bg-zinc-950 text-zinc-50 flex flex-col min-h-screen`}
       >
-        <UniverseCanvas />
         
         <GlobalLoader />
-        
         {/* Suspense wrapper around navbar because of useSearchParams hook usage */}
         <Suspense fallback={
           <div className="sticky top-0 z-50 w-full h-16 border-b border-white/10 bg-black/20 backdrop-blur-xl" />

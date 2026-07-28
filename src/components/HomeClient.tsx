@@ -5,7 +5,6 @@ import { useSearchParams } from 'next/navigation';
 import data from '@/data/tools-data.json';
 import CategoryGalaxy from './canvas/CategoryGalaxy';
 import ToolCard from './ToolCard';
-import HeroCanvas from './canvas/HeroCanvas';
 import { Search, Sparkles } from 'lucide-react';
 import { motion } from 'framer-motion';
 
@@ -30,15 +29,10 @@ export default function HomeClient() {
 
   return (
     <div className="space-y-32 pb-32">
-      
-      {/* Massive Hero Section - The AI Galaxy */}
+      {/* Massive Hero Section */}
       {!isSearching && (
-        <div 
-          className="relative min-h-[90vh] flex flex-col items-center justify-center text-center mt-4 border-b border-white/5 pb-20 overflow-visible"
-        >
-          {/* Real 3D WebGL Canvas */}
-          <HeroCanvas />
-
+        <div className="relative flex flex-col items-center justify-center text-center mt-12 pb-20 overflow-visible z-20">
+          
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -48,16 +42,70 @@ export default function HomeClient() {
             <span>Enter the Ecosystem</span>
           </motion.div>
           
-          <div className="relative z-10 max-w-5xl mx-auto w-full pointer-events-none">
+          <div className="relative z-10 max-w-5xl mx-auto w-full mb-16 pointer-events-none">
             {/* The Center Gravity Well Typography */}
             <motion.h1 
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ duration: 1 }}
-              className="text-6xl md:text-8xl lg:text-[7rem] font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-white via-zinc-200 to-zinc-600 mb-8 leading-[0.9] drop-shadow-2xl"
+              className="text-6xl md:text-8xl lg:text-[7rem] font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-white via-zinc-200 to-zinc-600 mb-6 leading-[0.9] drop-shadow-[0_0_80px_rgba(255,255,255,0.2)]"
             >
               The AI <br/> Universe
             </motion.h1>
+            <motion.p
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.5, duration: 1 }}
+              className="text-xl text-zinc-400 font-medium tracking-wide max-w-2xl mx-auto"
+            >
+              Explore the world&apos;s most premium collection of {tools.length} futuristic AI tools, organized into flawless sector constellations.
+            </motion.p>
+          </div>
+
+          {/* Premium Cover Flow Carousel as the Hero Centerpiece */}
+          <div className="w-full relative z-30">
+            <CategoryGalaxy categories={categories} />
+            
+            {/* Premium Floating Information Bar directly below Carousel */}
+            <div className="w-full flex justify-center -mt-8 md:-mt-12 relative z-40 pb-12 pointer-events-none">
+              <div className="flex flex-wrap items-center justify-center gap-4 md:gap-8 px-6 md:px-12 py-4 rounded-full bg-[#050508]/80 backdrop-blur-3xl border border-white/10 shadow-[0_30px_60px_rgba(0,0,0,0.8),inset_0_0_0_1px_rgba(255,255,255,0.1)] pointer-events-auto">
+                
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center border border-purple-500/30 shadow-[0_0_20px_rgba(168,85,247,0.4)]">
+                    <span className="text-purple-400 font-bold text-lg">✓</span>
+                  </div>
+                  <div className="flex flex-col text-left">
+                    <span className="text-white text-sm font-black tracking-tight leading-tight">317+ AI Tools</span>
+                    <span className="text-zinc-400 text-[10px] uppercase tracking-wider font-bold">Curated & Verified</span>
+                  </div>
+                </div>
+
+                <div className="hidden md:block w-px h-10 bg-white/10" />
+
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-full bg-blue-500/20 flex items-center justify-center border border-blue-500/30 shadow-[0_0_20px_rgba(59,130,246,0.4)]">
+                    <span className="text-blue-400 font-bold text-lg">✓</span>
+                  </div>
+                  <div className="flex flex-col text-left">
+                    <span className="text-white text-sm font-black tracking-tight leading-tight">100% Free</span>
+                    <span className="text-zinc-400 text-[10px] uppercase tracking-wider font-bold">Forever & Always</span>
+                  </div>
+                </div>
+
+                <div className="hidden md:block w-px h-10 bg-white/10" />
+
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center border border-emerald-500/30 shadow-[0_0_20px_rgba(16,185,129,0.4)]">
+                    <span className="text-emerald-400 font-bold text-lg">✓</span>
+                  </div>
+                  <div className="flex flex-col text-left">
+                    <span className="text-white text-sm font-black tracking-tight leading-tight">Fast Search</span>
+                    <span className="text-zinc-400 text-[10px] uppercase tracking-wider font-bold">Blazing Performance</span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
           </div>
         </div>
       )}
@@ -90,76 +138,7 @@ export default function HomeClient() {
         ) : (
           // Default Landing Page View
           <>
-            {/* Category Constellations */}
-            <div className="space-y-12 relative">
-              
-              <div className="text-center mb-16">
-                <h2 className="text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white to-zinc-500">
-                  Sector Constellations
-                </h2>
-                <p className="text-zinc-400 mt-4 text-xl">
-                  Explore specialized domains across the ecosystem.
-                </p>
-              </div>
-              <CategoryGalaxy categories={categories} />
-      
-      {/* Premium Floating Information Bar */}
-      <div className="w-full flex justify-center -mt-8 md:-mt-12 relative z-20 pb-12">
-        <div className="flex flex-wrap items-center justify-center gap-4 md:gap-8 px-6 md:px-12 py-4 rounded-full bg-[#050508]/80 backdrop-blur-2xl border border-white/10 shadow-[0_20px_40px_rgba(0,0,0,0.5)]">
-          
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-full bg-purple-500/20 flex items-center justify-center border border-purple-500/30 shadow-[0_0_15px_rgba(168,85,247,0.3)]">
-              <span className="text-purple-400 font-bold text-sm">✓</span>
-            </div>
-            <div className="flex flex-col">
-              <span className="text-white text-sm font-black tracking-tight leading-tight">317+ AI Tools</span>
-              <span className="text-zinc-400 text-[10px] uppercase tracking-wider font-bold">Curated & Verified</span>
-            </div>
-          </div>
 
-          <div className="hidden md:block w-px h-8 bg-white/10" />
-
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-full bg-blue-500/20 flex items-center justify-center border border-blue-500/30 shadow-[0_0_15px_rgba(59,130,246,0.3)]">
-              <span className="text-blue-400 font-bold text-sm">✓</span>
-            </div>
-            <div className="flex flex-col">
-              <span className="text-white text-sm font-black tracking-tight leading-tight">100% Free</span>
-              <span className="text-zinc-400 text-[10px] uppercase tracking-wider font-bold">Forever & Always</span>
-            </div>
-          </div>
-
-          <div className="hidden md:block w-px h-8 bg-white/10" />
-
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-full bg-emerald-500/20 flex items-center justify-center border border-emerald-500/30 shadow-[0_0_15px_rgba(16,185,129,0.3)]">
-              <span className="text-emerald-400 font-bold text-sm">✓</span>
-            </div>
-            <div className="flex flex-col">
-              <span className="text-white text-sm font-black tracking-tight leading-tight">Fast Search</span>
-              <span className="text-zinc-400 text-[10px] uppercase tracking-wider font-bold">Blazing Performance</span>
-            </div>
-          </div>
-
-        </div>
-      </div>
-            </div>
-
-            {/* Huge Wave Divider */}
-            <div className="py-20 w-full overflow-hidden flex justify-center opacity-30 pointer-events-none">
-              <svg width="1000" height="100" viewBox="0 0 1000 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M0 50 C 250 150, 750 -50, 1000 50" stroke="url(#paint0_linear)" strokeWidth="4" />
-                <defs>
-                  <linearGradient id="paint0_linear" x1="0" y1="50" x2="1000" y2="50" gradientUnits="userSpaceOnUse">
-                    <stop stopColor="#3B82F6" stopOpacity="0" />
-                    <stop offset="0.5" stopColor="#8B5CF6" />
-                    <stop offset="1" stopColor="#EC4899" stopOpacity="0" />
-                  </linearGradient>
-                </defs>
-              </svg>
-            </div>
-
-            {/* The Crystal River (Index) */}
             <div className="space-y-16 relative">
               
               <div className="text-center mb-24 relative">
