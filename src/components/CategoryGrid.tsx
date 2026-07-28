@@ -8,15 +8,12 @@ interface CategoryGridProps {
 
 export default function CategoryGrid({ categories }: CategoryGridProps) {
   return (
-    <div className="relative w-full max-w-7xl mx-auto py-20 perspective-[2000px]">
-      <div className="flex flex-wrap justify-center items-center gap-x-8 gap-y-16 md:gap-x-12 md:gap-y-24" style={{ transformStyle: 'preserve-3d' }}>
+    <div className="relative w-full mx-auto">
+      <div className="columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-8 space-y-8">
         {categories.map((category, index) => (
           <div 
             key={category.slug} 
-            className="relative"
-            style={{
-              zIndex: 50 - index,
-            }}
+            className="break-inside-avoid"
           >
             <CategoryCard category={category} index={index} />
           </div>

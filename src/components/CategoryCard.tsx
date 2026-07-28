@@ -84,33 +84,10 @@ export default function CategoryCard({ category, index = 0 }: CategoryCardProps)
 
   const shape = SHAPES[index % SHAPES.length];
 
-  // Randomize floating animation speeds/directions based on index
-  const duration = 4 + (index % 3);
-  const yOffset = index % 2 === 0 ? 15 : -15;
-
   return (
-    <Link href={`/category/${slug}`} className="block group relative perspective-[1200px] w-64 h-80 outline-none">
-      <motion.div
-        initial={{ opacity: 0, scale: 0.7, y: 60 }}
-        whileInView={{ opacity: 1, scale: 1, y: 0 }}
-        exit={{ opacity: 0, scale: 0.7, y: -60 }}
-        viewport={{ once: false, amount: 0.1, margin: "-50px" }}
-        transition={{ duration: 2.5, ease: "easeInOut" }}
-        className="w-full h-full relative"
-      >
-          <motion.div
-          animate={{ 
-            y: [0, yOffset, 0],
-            rotateZ: [0, index % 2 === 0 ? 1 : -1, 0],
-          }}
-          transition={{ 
-            duration: duration,
-            repeat: Infinity,
-            repeatType: "reverse",
-            ease: "easeInOut"
-          }}
-          className="w-full h-full relative"
-        >
+    <div className="h-[320px] group relative perspective-[1000px]">
+      <Link href={`/category/${slug}`} className="block h-full outline-none">
+        <div className="w-full h-full relative">
           {/* Intense Glowing Aura - Constantly Visible (Matches ToolCard) */}
           <div className={cn("absolute -inset-2 pointer-events-none bg-gradient-to-br opacity-20 group-hover:opacity-40 transition-opacity duration-1000", colors.from, colors.to)} style={{ clipPath: shape, transform: 'scale(1.05)' }} />
           
@@ -172,10 +149,10 @@ export default function CategoryCard({ category, index = 0 }: CategoryCardProps)
                   {toolsCount} {toolsCount === 1 ? 'Node' : 'Nodes'}
                 </p>
               </div>
-            </div>
-          </motion.div>
-        </motion.div>
-      </motion.div>
-    </Link>
+              </div>
+            </motion.div>
+          </div>
+      </Link>
+    </div>
   );
 }
