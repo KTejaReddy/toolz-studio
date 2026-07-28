@@ -32,7 +32,7 @@ export default function ToolCard({ tool, index = 0 }: ToolCardProps) {
   const shape = SHAPES[index % SHAPES.length];
 
   return (
-    <div className="h-full group relative perspective-[1000px]">
+    <div className="w-full aspect-[4/5] group relative perspective-[1000px]">
       
       {/* Intense Glowing Aura - Constantly Visible */}
       <div 

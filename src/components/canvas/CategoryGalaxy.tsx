@@ -43,6 +43,20 @@ interface CategoryGalaxyProps {
 export default function CategoryGalaxy({ categories }: CategoryGalaxyProps) {
   const router = useRouter();
   const [activeIndex, setActiveIndex] = useState(0);
+  const [windowWidth, setWindowWidth] = useState(1200);
+
+  useEffect(() => {
+    // Set initial width
+    setWindowWidth(window.innerWidth);
+    
+    const handleResize = () => setWindowWidth(window.innerWidth);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  const isMobile = windowWidth < 768;
+  const isTablet = windowWidth >= 768 && windowWidth < 1024;
+  const maxVisible = (isMobile || isTablet) ? 1 : 2;
 
   const next = () => setActiveIndex((prev) => (prev + 1) % categories.length);
   const prev = () => setActiveIndex((prev) => (prev - 1 + categories.length) % categories.length);
@@ -104,7 +118,7 @@ export default function CategoryGalaxy({ categories }: CategoryGalaxyProps) {
             if (diff > half) diff -= categories.length;
             if (diff < -half) diff += categories.length;
 
-            const isVisible = Math.abs(diff) <= 2;
+            const isVisible = Math.abs(diff) <= maxVisible;
             if (!isVisible) return null;
 
             const neonColor = getCategoryColor(category.name);
@@ -119,16 +133,19 @@ export default function CategoryGalaxy({ categories }: CategoryGalaxyProps) {
               opacity: 1
             };
 
+            const xOffset1 = isMobile ? 240 : isTablet ? 320 : 380;
+            const xOffset2 = 680; // Only visible on desktop
+
             if (diff === 0) {
               transform = { x: 0, z: 50, rotateY: 0, scale: 1.1, opacity: 1 };
             } else if (diff === 1) {
-              transform = { x: 380, z: -150, rotateY: -35, scale: 0.85, opacity: 0.85 };
+              transform = { x: xOffset1, z: -150, rotateY: -35, scale: 0.85, opacity: 0.85 };
             } else if (diff === -1) {
-              transform = { x: -380, z: -150, rotateY: 35, scale: 0.85, opacity: 0.85 };
+              transform = { x: -xOffset1, z: -150, rotateY: 35, scale: 0.85, opacity: 0.85 };
             } else if (diff === 2) {
-              transform = { x: 680, z: -400, rotateY: -45, scale: 0.7, opacity: 0.5 };
+              transform = { x: xOffset2, z: -400, rotateY: -45, scale: 0.7, opacity: 0.5 };
             } else if (diff === -2) {
-              transform = { x: -680, z: -400, rotateY: 45, scale: 0.7, opacity: 0.5 };
+              transform = { x: -xOffset2, z: -400, rotateY: 45, scale: 0.7, opacity: 0.5 };
             }
 
             // Staggered Z-Index to prevent overlapping clipping

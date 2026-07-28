@@ -68,7 +68,10 @@ export default function HomeClient() {
             
             {/* Premium Floating Information Bar directly below Carousel */}
             <div className="w-full flex justify-center -mt-16 sm:-mt-12 md:-mt-12 relative z-40 pb-12 pointer-events-none overflow-visible">
-              <div className="flex flex-nowrap items-center justify-center gap-6 px-12 py-4 rounded-full bg-[#050508]/80 backdrop-blur-3xl border border-white/10 shadow-[0_30px_60px_rgba(0,0,0,0.8),inset_0_0_0_1px_rgba(255,255,255,0.1)] pointer-events-auto scale-[0.6] sm:scale-[0.8] md:scale-100 origin-top">
+              <div 
+                className="flex flex-nowrap items-center justify-center gap-6 px-12 py-4 rounded-full bg-[#050508]/80 backdrop-blur-3xl border border-white/10 shadow-[0_30px_60px_rgba(0,0,0,0.8),inset_0_0_0_1px_rgba(255,255,255,0.1)] pointer-events-auto origin-top"
+                style={{ transform: 'scale(clamp(0.55, calc(100vw / 1024), 1))' }}
+              >
                 
                 <div className="flex items-center gap-3 whitespace-nowrap">
                   <div className="w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center border border-purple-500/30 shadow-[0_0_20px_rgba(168,85,247,0.4)] shrink-0">
@@ -127,9 +130,9 @@ export default function HomeClient() {
               </div>
             </div>
             {/* Unified Grid for Search Results */}
-            <div className="columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-8 space-y-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
               {filteredTools.map((tool, index) => (
-                <div key={tool.slug} className="break-inside-avoid">
+                <div key={tool.slug}>
                   <ToolCard tool={tool} index={index} />
                 </div>
               ))}
@@ -141,22 +144,22 @@ export default function HomeClient() {
 
             <div className="space-y-16 relative">
               
-              <div className="text-center mb-24 relative">
+              <div className="text-center mb-24 relative px-4">
                 
-                <h2 className="relative text-5xl md:text-7xl font-black text-transparent bg-clip-text bg-gradient-to-r from-pink-400 via-purple-400 to-indigo-400 mb-6 drop-shadow-[0_0_20px_rgba(236,72,153,0.5)] leading-tight">
+                <h2 className="relative text-[clamp(2.5rem,6vw,5rem)] font-black text-transparent bg-clip-text bg-gradient-to-r from-pink-400 via-purple-400 to-indigo-400 mb-6 drop-shadow-[0_0_20px_rgba(236,72,153,0.5)] leading-tight">
                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-blue-500 to-purple-600">
                     The Full Index
                   </span>
                 </h2>
                 
-                <p className="relative text-zinc-300 text-xl md:text-2xl max-w-3xl mx-auto font-bold tracking-wide drop-shadow-md">
-                  Browse the complete archive of <span className="text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-orange-500 text-3xl font-black drop-shadow-[0_0_10px_rgba(250,204,21,0.8)]">{tools.length}</span> classified tools.
+                <p className="relative text-zinc-300 text-[clamp(1rem,3vw,1.5rem)] max-w-3xl mx-auto font-bold tracking-wide drop-shadow-md">
+                  Browse the complete archive of <span className="text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-orange-500 text-[clamp(1.5rem,4vw,2.25rem)] font-black drop-shadow-[0_0_10px_rgba(250,204,21,0.8)]">{tools.length}</span> classified tools.
                 </p>
               </div>
               
-              <div className="columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-8 space-y-8">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
                 {tools.map((tool, index) => (
-                  <div key={tool.slug} className="break-inside-avoid">
+                  <div key={tool.slug}>
                     <ToolCard tool={tool} index={index} />
                   </div>
                 ))}

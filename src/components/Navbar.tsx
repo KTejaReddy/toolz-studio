@@ -8,13 +8,13 @@ import { motion } from 'framer-motion';
 
 export default function Navbar() {
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-white/5 bg-zinc-950/80 backdrop-blur-md transition-all duration-300 overflow-hidden">
+    <header className="sticky top-0 z-50 w-full border-b border-white/5 bg-zinc-950/80 backdrop-blur-md transition-all duration-300 overflow-hidden h-[clamp(3rem,8vw,4rem)] flex items-center">
       <div className="absolute inset-0 bg-gradient-to-b from-white/[0.04] to-transparent pointer-events-none"></div>
       
-      <div className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8 h-12 sm:h-16 flex items-center justify-between gap-2 sm:gap-6 relative">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sm:gap-6 relative">
         
         {/* Logo - Scaled down on mobile */}
-        <Link href="/" className="flex items-center gap-2 sm:gap-4 font-black text-lg sm:text-2xl tracking-tighter group shrink-0">
+        <Link href="/" className="flex items-center gap-2 sm:gap-4 font-black text-lg sm:text-2xl tracking-tighter group shrink-0" style={{ transform: 'scale(clamp(0.7, calc(100vw / 768), 1))', transformOrigin: 'left center' }}>
           <motion.div 
             whileHover={{ scale: 1.1, rotate: 180 }}
             transition={{ type: "spring", stiffness: 200, damping: 10 }}
@@ -32,12 +32,12 @@ export default function Navbar() {
         </Link>
 
         {/* Global Search Bar - Center */}
-        <div className="flex-1 max-w-xl scale-90 sm:scale-100 origin-center">
+        <div className="flex-1 max-w-xl origin-center" style={{ transform: 'scale(clamp(0.75, calc(100vw / 1024), 1))' }}>
           <GlobalSearch isMobile={false} />
         </div>
 
         {/* Desktop Navigation & Actions - Always visible, just scaled/shrunk on mobile */}
-        <nav className="flex items-center gap-1 shrink-0 scale-75 sm:scale-100 origin-right">
+        <nav className="flex items-center gap-1 shrink-0 origin-right" style={{ transform: 'scale(clamp(0.65, calc(100vw / 1024), 1))' }}>
           <Link href="/" className="text-zinc-400 hover:text-white text-xs sm:text-sm font-medium px-2 sm:px-4 py-2 rounded-lg transition-colors hover:bg-white/5">
             Home
           </Link>
