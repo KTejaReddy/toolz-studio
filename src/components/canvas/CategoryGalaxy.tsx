@@ -2,7 +2,7 @@
 
 import React, { useRef, useState, useMemo, useEffect } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { Html, MeshReflectorMaterial, Stars, Edges } from '@react-three/drei';
+import { Html, MeshReflectorMaterial, Stars, Edges, Environment } from '@react-three/drei';
 import * as THREE from 'three';
 import { useRouter } from 'next/navigation';
 import { Category } from '@/types';
@@ -226,11 +226,11 @@ function Card({ category, index, activeIndex, totalCards, onClick }: CardProps) 
       >
         <meshPhysicalMaterial 
           color="#050505"
-          metalness={0.9}
+          metalness={0.2}
           roughness={0.1}
           clearcoat={1.0}
           clearcoatRoughness={0.1}
-          transmission={0.6}
+          transmission={0.9}
           ior={1.5}
           thickness={0.5}
           envMapIntensity={2}
@@ -242,7 +242,7 @@ function Card({ category, index, activeIndex, totalCards, onClick }: CardProps) 
 
         {shouldRender && (
           <Html 
-            position={[0, 0, 0.1]} 
+            position={[0, 0, 0.16]} 
             transform 
             occlude="blending"
             style={{ width: '320px', height: '480px', pointerEvents: 'none' }}
@@ -276,7 +276,7 @@ function Card({ category, index, activeIndex, totalCards, onClick }: CardProps) 
                   </div>
                 </div>
 
-                <h3 className="text-white font-black text-2xl text-center tracking-tight leading-tight drop-shadow-2xl">
+                <h3 className="text-white font-black text-xl text-center tracking-tight leading-tight drop-shadow-2xl px-4">
                   {category.name}
                 </h3>
               </div>
@@ -333,6 +333,8 @@ function BackgroundEnvironment() {
       <directionalLight position={[0, 10, 10]} intensity={2.0} color="#ffffff" />
       <directionalLight position={[-10, 0, -10]} intensity={1.5} color="#4455aa" />
       
+      <Environment preset="city" />
+
       <Stars radius={50} depth={20} count={800} factor={2} saturation={1} fade speed={0.5} />
 
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -2.6, 0]}>
