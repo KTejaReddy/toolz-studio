@@ -272,7 +272,7 @@ function AICore() {
     }
     if (glowRef.current) {
       glowRef.current.scale.setScalar(1 + Math.sin(time * 3) * 0.05);
-      glowRef.current.material.opacity = 0.3 + Math.sin(time * 5) * 0.1;
+      (glowRef.current.material as THREE.Material).opacity = 0.3 + Math.sin(time * 5) * 0.1;
     }
   });
 
