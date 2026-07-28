@@ -32,7 +32,7 @@ export default function ToolCard({ tool, index = 0 }: ToolCardProps) {
   const shape = SHAPES[index % SHAPES.length];
 
   return (
-    <div className="w-full aspect-[4/5] group relative perspective-[1000px]">
+    <div className="w-full aspect-[4/4.5] md:aspect-[4/5] group relative perspective-[1000px]">
       
       {/* Intense Glowing Aura - Constantly Visible */}
       <div 
@@ -60,7 +60,7 @@ export default function ToolCard({ tool, index = 0 }: ToolCardProps) {
         )} />
 
         {/* Card Header */}
-        <div className="p-6 pb-4 flex flex-row items-start gap-4">
+        <div className="p-4 md:p-6 pb-2 md:pb-4 flex flex-row items-start gap-3 md:gap-4">
           <div className="relative shrink-0">
             <div className={cn("absolute inset-0 opacity-0 group-hover:opacity-40 transition-opacity duration-300 bg-gradient-to-br", colors.from, colors.to)} style={{ clipPath: "polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)", transform: 'scale(1.1)' }} />
             
@@ -73,7 +73,7 @@ export default function ToolCard({ tool, index = 0 }: ToolCardProps) {
               </div>
             ) : (
               <div 
-                className="relative w-14 h-14 bg-zinc-900 border-[1.5px] border-white/20 p-1 flex items-center justify-center z-10"
+                className="relative w-12 h-12 md:w-14 md:h-14 bg-zinc-900 border-[1.5px] border-white/20 p-1 flex items-center justify-center z-10"
                 style={{ clipPath: "polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)" }}
               >
                 <Image
@@ -89,8 +89,8 @@ export default function ToolCard({ tool, index = 0 }: ToolCardProps) {
             )}
           </div>
 
-          <div className="flex-1 min-w-0 pt-1 relative z-20">
-            <h3 className="text-xl font-black text-white truncate group-hover:text-white transition-colors drop-shadow-md">
+          <div className="flex-1 min-w-0 pt-0.5 md:pt-1 relative z-20">
+            <h3 className="text-[clamp(18px,4vw,28px)] font-black text-white truncate group-hover:text-white transition-colors drop-shadow-md leading-tight">
               <Link href={`/tool/${slug}`} className="before:absolute before:-inset-4">
                 {name}
               </Link>
@@ -108,34 +108,34 @@ export default function ToolCard({ tool, index = 0 }: ToolCardProps) {
         </div>
 
         {/* Card Content */}
-        <div className="px-6 py-2 flex-1 relative z-20 pointer-events-none">
-          <p className="text-sm font-medium text-zinc-300 group-hover:text-zinc-100 line-clamp-3 leading-relaxed transition-colors duration-300">
+        <div className="px-4 md:px-6 py-1 md:py-2 flex-1 relative z-20 pointer-events-none">
+          <p className="text-[clamp(13px,2.8vw,16px)] font-medium text-zinc-300 group-hover:text-zinc-100 line-clamp-2 md:line-clamp-3 leading-snug md:leading-relaxed transition-colors duration-300">
             {description}
           </p>
         </div>
 
         {/* Card Footer */}
-        <div className="p-6 pt-4 flex gap-3 relative z-20 mt-auto">
+        <div className="p-4 md:p-6 pt-2 md:pt-4 flex gap-2 md:gap-3 relative z-20 mt-auto">
           <a 
             href={website} 
             target="_blank" 
             rel="noopener noreferrer" 
-            className="w-full h-11 bg-zinc-900 hover:bg-zinc-800 border-[1.5px] border-white/10 hover:border-white/30 text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer transition-colors relative"
+            className="w-full h-9 md:h-11 bg-zinc-900 hover:bg-zinc-800 border-[1.5px] border-white/10 hover:border-white/30 text-white text-[10px] md:text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 md:gap-2 cursor-pointer transition-colors relative"
             style={{ clipPath: "polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%)" }}
           >
             <span>Website</span>
-            <ExternalLink className="h-4 w-4 opacity-70" />
+            <ExternalLink className="h-3 w-3 md:h-4 md:w-4 opacity-70" />
           </a>
           <Link 
             href={`/tool/${slug}`} 
             className={cn(
-              "w-full h-11 text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer shadow-lg transition-all bg-gradient-to-r hover:brightness-125 relative",
+              "w-full h-9 md:h-11 text-white text-[10px] md:text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 md:gap-2 cursor-pointer shadow-lg transition-all bg-gradient-to-r hover:brightness-125 relative",
               colors.from, colors.to
             )}
             style={{ clipPath: "polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%)" }}
           >
             <span>Details</span>
-            <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
+            <ArrowRight className="h-3 w-3 md:h-4 md:w-4 group-hover:translate-x-1 transition-transform" />
           </Link>
         </div>
 
