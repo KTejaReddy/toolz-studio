@@ -11,7 +11,7 @@ export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-white/5 bg-black/40 backdrop-blur-2xl transition-all duration-300">
+    <header className="sticky top-0 z-50 w-full border-b border-white/5 bg-zinc-950/80 backdrop-blur-md transition-all duration-300">
       <div className="absolute inset-0 bg-gradient-to-b from-white/[0.04] to-transparent pointer-events-none"></div>
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6 relative">
@@ -29,7 +29,7 @@ export default function Navbar() {
             <div className="absolute inset-0 bg-gradient-to-tr from-pink-500/50 via-purple-500/50 to-blue-500/50 mix-blend-screen" style={{ clipPath: "polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)" }} />
             <Sparkles className="h-6 w-6 text-white relative z-10 drop-shadow-[0_0_10px_rgba(255,255,255,0.8)]" />
           </motion.div>
-          <span className="bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-fuchsia-500 to-orange-400 animate-gradient-x bg-[length:200%_auto] drop-shadow-md">
+          <span className="bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-fuchsia-500 to-orange-400 drop-shadow-md">
             Toolz Studio
           </span>
         </Link>
@@ -80,7 +80,7 @@ export default function Navbar() {
         <motion.div 
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="md:hidden border-b border-white/10 bg-zinc-950/95 backdrop-blur-3xl px-4 pt-3 pb-6 space-y-4"
+          className="md:hidden border-b border-white/10 bg-zinc-950 px-4 pt-3 pb-6 space-y-4 shadow-2xl"
         >
           <GlobalSearch isMobile={true} />
           <div className="flex flex-col gap-1 pt-2">

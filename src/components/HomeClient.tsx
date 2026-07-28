@@ -92,7 +92,6 @@ export default function HomeClient() {
           <>
             {/* Category Constellations */}
             <div className="space-y-12 relative">
-              <div className="absolute -top-32 right-0 w-[500px] h-[500px] bg-purple-900/10 blur-[150px] rounded-full pointer-events-none" />
               
               <div className="text-center mb-16">
                 <h2 className="text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white to-zinc-500">
@@ -121,15 +120,11 @@ export default function HomeClient() {
 
             {/* The Crystal River (Index) */}
             <div className="space-y-16 relative">
-              <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-blue-900/10 blur-[150px] rounded-full pointer-events-none" />
               
               <div className="text-center mb-24 relative">
-                {/* Intense glowing multi-color background aura for the title */}
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-2xl h-32 bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 blur-[80px] opacity-40 animate-pulse mix-blend-screen pointer-events-none" />
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-lg h-24 bg-gradient-to-r from-emerald-500 via-yellow-500 to-orange-500 blur-[60px] opacity-30 animate-pulse pointer-events-none" style={{ animationDelay: '1s' }} />
                 
                 <h2 className="relative text-5xl md:text-7xl font-black text-transparent bg-clip-text bg-gradient-to-r from-pink-400 via-purple-400 to-indigo-400 mb-6 drop-shadow-[0_0_20px_rgba(236,72,153,0.5)] leading-tight">
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-blue-500 to-purple-600 animate-gradient-x bg-[length:200%_auto]">
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-blue-500 to-purple-600">
                     The Full Index
                   </span>
                 </h2>

@@ -8,9 +8,9 @@ import * as THREE from 'three';
 function Starfield() {
   const ref = useRef<THREE.Points>(null!);
 
-  // Generate random points in a sphere - reduced count for maximum performance
+  // Generate random points in a sphere - highly optimized count for 60FPS target
   const [positions, colors] = useMemo(() => {
-    const count = 800; // Drastically reduced for background performance
+    const count = 300; // Minimal count for ambient effect without GPU overload
     const positions = new Float32Array(count * 3);
     const colors = new Float32Array(count * 3);
     const colorA = new THREE.Color('#3B82F6'); // blue

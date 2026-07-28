@@ -112,7 +112,7 @@ export default function CategoryCard({ category, index = 0 }: CategoryCardProps)
           className="w-full h-full relative"
         >
           {/* Intense Glowing Aura - Constantly Visible (Matches ToolCard) */}
-          <div className={cn("absolute -inset-2 pointer-events-none bg-gradient-to-br blur-xl opacity-50 group-hover:opacity-100 transition-opacity duration-1000", colors.from, colors.to)} style={{ clipPath: shape }} />
+          <div className={cn("absolute -inset-2 pointer-events-none bg-gradient-to-br opacity-20 group-hover:opacity-40 transition-opacity duration-1000", colors.from, colors.to)} style={{ clipPath: shape, transform: 'scale(1.05)' }} />
           
           <motion.div
             onMouseMove={handleMouseMove}
@@ -123,7 +123,7 @@ export default function CategoryCard({ category, index = 0 }: CategoryCardProps)
               transformStyle: "preserve-3d",
               clipPath: shape
             }}
-            className="w-full h-full relative flex flex-col bg-zinc-950/80 overflow-hidden shadow-xl transition-all duration-300 group-hover:z-50 backdrop-blur-md"
+            className="w-full h-full relative flex flex-col bg-zinc-950 overflow-hidden shadow-xl transition-all duration-300 group-hover:z-50"
           >
             {/* Crisp Faux border (Matches ToolCard) */}
             <div className="absolute inset-0 pointer-events-none p-[2px] bg-gradient-to-br opacity-80 group-hover:opacity-100 transition-opacity" style={{ clipPath: shape }}>
@@ -153,7 +153,7 @@ export default function CategoryCard({ category, index = 0 }: CategoryCardProps)
               {/* Floating Geometric Icon Container */}
               <div 
                 className={cn(
-                  "w-20 h-20 flex items-center justify-center mb-6 shadow-2xl transition-all duration-500 group-hover:-translate-y-6 group-hover:scale-125 relative before:absolute before:inset-0 before:bg-white/10 before:backdrop-blur-md",
+                  "w-20 h-20 flex items-center justify-center mb-6 shadow-2xl transition-all duration-500 group-hover:-translate-y-6 group-hover:scale-125 relative before:absolute before:inset-0 before:bg-zinc-900",
                   colors.bg, colors.text
                 )}
                 style={{ clipPath: "polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)" }}
@@ -166,8 +166,7 @@ export default function CategoryCard({ category, index = 0 }: CategoryCardProps)
                 {name}
               </h3>
               
-              <div className="inline-flex items-center gap-2 px-5 py-2 rounded-none bg-white/10 border border-white/20 backdrop-blur-xl transition-all duration-500 group-hover:bg-white/20" style={{ clipPath: "polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%)" }}>
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping absolute opacity-75" />
+              <div className="inline-flex items-center gap-2 px-5 py-2 rounded-none bg-zinc-900 border border-white/10 transition-all duration-500 group-hover:bg-zinc-800" style={{ clipPath: "polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%)" }}>
                 <span className="w-2 h-2 rounded-full bg-emerald-400 relative shadow-[0_0_15px_rgba(52,211,153,1)]" />
                 <p className="text-[10px] font-black uppercase tracking-[0.25em] text-white">
                   {toolsCount} {toolsCount === 1 ? 'Node' : 'Nodes'}

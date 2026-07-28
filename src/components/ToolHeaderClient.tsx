@@ -26,7 +26,7 @@ export default function ToolHeaderClient({ tool }: ToolHeaderClientProps) {
       {/* Dynamic Background */}
       <div className={`absolute inset-0 bg-gradient-to-br ${colors.from} ${colors.to} opacity-10`} />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-white/10 via-transparent to-transparent mix-blend-overlay" />
-      <div className="absolute inset-0 bg-zinc-950/80 backdrop-blur-2xl" />
+      <div className="absolute inset-0 bg-zinc-950/90 backdrop-blur-md" />
 
       <div className="relative p-8 sm:p-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-8 z-10">
         
@@ -37,7 +37,7 @@ export default function ToolHeaderClient({ tool }: ToolHeaderClientProps) {
             transition={{ type: "spring", stiffness: 200, damping: 15 }}
             className="relative group"
           >
-            <div className={`absolute -inset-2 bg-gradient-to-br ${colors.from} ${colors.to} opacity-50 blur-2xl rounded-3xl transition-opacity duration-500 group-hover:opacity-80`} />
+            <div className={`absolute -inset-2 bg-gradient-to-br ${colors.from} ${colors.to} opacity-20 rounded-3xl transition-opacity duration-500 group-hover:opacity-40`} style={{ transform: 'scale(1.05)' }} />
             
             {(!logo || imgError) ? (
               <div
@@ -47,7 +47,7 @@ export default function ToolHeaderClient({ tool }: ToolHeaderClientProps) {
                 {badgeInitials}
               </div>
             ) : (
-              <div className="relative w-24 h-24 shrink-0 bg-white/5 border border-white/10 rounded-3xl p-3 flex items-center justify-center backdrop-blur-md shadow-xl">
+              <div className="relative w-24 h-24 shrink-0 bg-zinc-900 border border-white/10 rounded-3xl p-3 flex items-center justify-center shadow-xl">
                 <Image
                   src={logo}
                   alt={`${name} logo`}

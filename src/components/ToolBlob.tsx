@@ -36,14 +36,13 @@ export default function ToolBlob({ tool }: ToolBlobProps) {
     >
       <Link href={`/tool/${tool.slug}`} className="block h-full outline-none">
         
-        {/* Blob Container */}
         <div 
-          className="relative h-full flex flex-col items-center text-center p-8 bg-white/5 backdrop-blur-md transition-all duration-500 overflow-hidden shadow-xl"
+          className="relative h-full flex flex-col items-center text-center p-8 bg-zinc-900 transition-all duration-500 overflow-hidden shadow-xl"
           style={{ borderRadius }}
         >
           {/* Animated Gradient Fill on Hover */}
           <div className={`absolute inset-0 bg-gradient-to-br ${colors.from} ${colors.to} opacity-0 group-hover:opacity-20 transition-opacity duration-500`} />
-          <div className={`absolute inset-0 bg-gradient-to-t ${colors.from} to-transparent opacity-0 group-hover:opacity-30 transition-opacity duration-700 blur-xl`} />
+          <div className={`absolute inset-0 bg-gradient-to-t ${colors.from} to-transparent opacity-0 group-hover:opacity-10 transition-opacity duration-700`} />
 
           <div className="relative z-10 mb-5">
             {(!tool.logo || imgError) ? (
@@ -55,7 +54,7 @@ export default function ToolBlob({ tool }: ToolBlobProps) {
               </div>
             ) : (
               <div 
-                className="w-20 h-20 shrink-0 bg-white/10 p-4 flex items-center justify-center shadow-lg backdrop-blur-sm border border-white/20"
+                className="w-20 h-20 shrink-0 bg-zinc-800 p-4 flex items-center justify-center shadow-lg border border-white/10"
                 style={{ borderRadius: blobShapes[(shapeIndex + 1) % blobShapes.length] }}
               >
                 <Image
@@ -72,7 +71,7 @@ export default function ToolBlob({ tool }: ToolBlobProps) {
           </div>
 
           <div className="z-10 flex flex-col items-center flex-1">
-            <span className={`text-[10px] font-bold uppercase tracking-widest px-3 py-1 bg-white/10 backdrop-blur-md rounded-full mb-3 ${colors.text}`}>
+            <span className={`text-[10px] font-bold uppercase tracking-widest px-3 py-1 bg-zinc-800 rounded-full mb-3 ${colors.text}`}>
               {tool.category}
             </span>
             <h3 className="text-2xl font-black text-white mb-3">
@@ -84,7 +83,7 @@ export default function ToolBlob({ tool }: ToolBlobProps) {
           </div>
           
           <div className="mt-6 z-10 opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300">
-             <div className="flex items-center gap-2 text-white font-bold text-sm bg-white/10 px-4 py-2 rounded-full backdrop-blur-md">
+             <div className="flex items-center gap-2 text-white font-bold text-sm bg-zinc-800 px-4 py-2 rounded-full">
                <span>Explore</span>
                <ArrowRight className="w-4 h-4" />
              </div>

@@ -35,15 +35,13 @@ export default function ToolCrystal({ tool }: ToolCrystalProps) {
       className="relative group h-full"
     >
       <Link href={`/tool/${tool.slug}`} className="block h-full outline-none">
-        {/* Crystal Glow Behind */}
         <div 
-          className={`absolute inset-0 bg-gradient-to-br ${colors.from} ${colors.to} opacity-0 group-hover:opacity-40 blur-xl transition-opacity duration-700 z-0`} 
+          className={`absolute inset-0 bg-gradient-to-br ${colors.from} ${colors.to} opacity-0 group-hover:opacity-20 transition-opacity duration-700 z-0`} 
           style={{ clipPath }}
         />
         
-        {/* Crystal Body */}
         <div 
-          className="relative h-full flex flex-col p-6 bg-white/5 backdrop-blur-md border border-white/20 transition-all duration-300 group-hover:bg-white/10 z-10 overflow-hidden"
+          className="relative h-full flex flex-col p-6 bg-zinc-900 border border-white/20 transition-all duration-300 group-hover:bg-zinc-800 z-10 overflow-hidden"
           style={{ clipPath }}
         >
           {/* Inner Light Reflection */}
@@ -58,7 +56,7 @@ export default function ToolCrystal({ tool }: ToolCrystalProps) {
                 {tool.badgeInitials}
               </div>
             ) : (
-              <div className="w-14 h-14 shrink-0 bg-white/10 rounded-xl p-2.5 flex items-center justify-center shadow-lg backdrop-blur-sm border border-white/10">
+              <div className="w-14 h-14 shrink-0 bg-zinc-800 rounded-xl p-2.5 flex items-center justify-center shadow-lg border border-white/10">
                 <Image
                   src={tool.logo}
                   alt={`${tool.name} logo`}
