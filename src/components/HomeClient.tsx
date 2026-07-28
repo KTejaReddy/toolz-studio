@@ -7,8 +7,9 @@ import CategoryGalaxy from './canvas/CategoryGalaxy';
 import ToolCard from './ToolCard';
 import MobileToolCard from './MobileToolCard';
 import MobileCategoryCarousel from './MobileCategoryCarousel';
-import GlobalSearch from './GlobalSearch';
-import { Search, Sparkles } from 'lucide-react';
+import MobileSearch from './MobileSearch';
+import MobileFeaturedCategory from './MobileFeaturedCategory';
+import { Search } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 export default function HomeClient() {
@@ -30,53 +31,68 @@ export default function HomeClient() {
 
   const isSearching = query.trim().length > 0;
 
+  // Find category with most tools for MobileFeaturedCategory
+  const featuredCategory = useMemo(() => {
+    return [...categories].sort((a, b) => b.toolsCount - a.toolsCount)[0];
+  }, [categories]);
+
   return (
     <div className="space-y-16 md:space-y-32 pb-16 md:pb-32">
-      {/* Dedicated Mobile Hero (App-Like) */}
+      {/* Dedicated Mobile Hero (App-Like V2) */}
       {!isSearching && (
-        <div className="md:hidden relative flex flex-col px-6 pt-24 pb-8 min-h-[60vh] z-20">
-          <motion.div 
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="mb-4"
-          >
-            <span className="px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-white text-[11px] font-bold tracking-widest uppercase shadow-[0_0_20px_rgba(255,255,255,0.05)] backdrop-blur-md">
-              Discover 317+ Tools
-            </span>
-          </motion.div>
-          
-          <motion.h1 
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="text-[40px] font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-br from-white to-zinc-500 mb-3 leading-[1.1]"
-          >
-            The AI <br/> Universe
-          </motion.h1>
-          
-          <motion.p
+        <div className="md:hidden relative flex flex-col pt-6 pb-2 z-20 overflow-hidden">
+          {/* Ambient Mobile Background */}
+          <div className="absolute inset-0 pointer-events-none z-0">
+            <div className="absolute inset-0 bg-[url('/noise.png')] opacity-10 mix-blend-overlay" />
+            <div className="absolute -top-[20%] -left-[20%] w-[140%] h-[140%] bg-gradient-to-br from-purple-500/10 via-transparent to-pink-500/10 blur-3xl opacity-50 pointer-events-none" />
+          </div>
+
+          <div className="px-6 relative z-10">
+            <motion.h1 
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="text-[42px] font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-br from-white to-zinc-400 mb-2 leading-[1.05]"
+            >
+              The AI <br/> Universe
+            </motion.h1>
+            
+            <motion.p
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.1 }}
+              className="text-[15px] text-zinc-400 font-medium tracking-wide mb-6 leading-relaxed pr-8"
+            >
+              Discover {tools.length} premium AI tools.
+            </motion.p>
+            
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2 }}
+              className="w-full sticky top-20 z-50"
+            >
+              <MobileSearch />
+            </motion.div>
+          </div>
+
+          <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 0.2 }}
-            className="text-[16px] text-zinc-400 font-medium tracking-wide mb-8 leading-relaxed pr-8"
-          >
-            Explore the world&apos;s most premium collection of futuristic AI tools.
-          </motion.p>
-          
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
-            className="w-full sticky top-20 z-50 drop-shadow-[0_20px_40px_rgba(0,0,0,0.5)]"
+            className="w-full relative z-10"
           >
-            <GlobalSearch isMobile={true} />
+            {featuredCategory && (
+              <MobileFeaturedCategory category={featuredCategory} />
+            )}
           </motion.div>
         </div>
       )}
 
       {/* Mobile Category Snap Carousel */}
       {!isSearching && (
-        <MobileCategoryCarousel categories={categories} />
+        <div className="md:hidden relative z-20">
+          <MobileCategoryCarousel categories={categories.filter(c => c.slug !== featuredCategory?.slug)} />
+        </div>
       )}
 
       {/* Massive Desktop Hero Section */}

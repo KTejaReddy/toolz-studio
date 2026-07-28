@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useRouter } from 'next/navigation';
 import { Category } from '@/types';
-import { X, ChevronRight, ArrowRight } from 'lucide-react';
+import { X, ChevronRight } from 'lucide-react';
 
 function getCategoryColor(name: string) {
   const n = name.toLowerCase();
@@ -32,7 +32,6 @@ export default function MobileCategoryCarousel({ categories }: MobileCategoryCar
   const router = useRouter();
   const [selectedCategory, setSelectedCategory] = useState<Category | null>(null);
 
-  // Prevent background scroll when modal open
   React.useEffect(() => {
     if (selectedCategory) document.body.style.overflow = 'hidden';
     else document.body.style.overflow = '';
@@ -40,74 +39,78 @@ export default function MobileCategoryCarousel({ categories }: MobileCategoryCar
   }, [selectedCategory]);
 
   return (
-    <div className="md:hidden w-full py-6">
+    <div className="md:hidden w-full pb-8 pt-4">
       
-      {/* Horizontal Snap Scroll Container */}
-      {/* padding left/right creates the "peek" effect (e.g., pr-12) */}
-      <div className="w-full overflow-x-auto flex snap-x snap-mandatory hide-scrollbar gap-4 px-6 pb-8 pt-4">
+      <div className="flex items-center justify-between px-6 mb-4">
+        <h2 className="text-white font-bold text-lg tracking-wide drop-shadow-md">Explore Constellations</h2>
+        <span className="text-zinc-500 text-sm font-semibold">Swipe </span>
+      </div>
+
+      <div className="w-full overflow-x-auto flex snap-x snap-mandatory hide-scrollbar gap-4 px-6 pb-6 pt-2">
         {categories.map((category) => {
           const neonColor = getCategoryColor(category.name);
           
           return (
             <motion.div
               key={category.slug}
-              className="snap-center shrink-0 w-[85vw] max-w-[320px] h-[280px] relative rounded-[2rem] p-6 flex flex-col justify-between cursor-pointer border shadow-2xl"
+              className="snap-center shrink-0 w-[82vw] h-[220px] relative rounded-[2rem] p-5 flex flex-col justify-between cursor-pointer shadow-xl overflow-hidden"
               style={{
-                backgroundColor: 'rgba(15,15,20,0.8)',
-                borderColor: `${neonColor}44`,
-                boxShadow: `0 20px 40px -10px rgba(0,0,0,0.8), inset 0 0 0 1px ${neonColor}22`
+                backgroundColor: 'rgba(15,15,20,0.85)',
+                boxShadow: `0 20px 40px -10px rgba(0,0,0,0.8), inset 0 0 0 1px ${neonColor}33, inset 0 0 20px ${neonColor}11`
               }}
               whileTap={{ scale: 0.95 }}
               onClick={() => setSelectedCategory(category)}
             >
-              <div 
-                className="absolute inset-0 opacity-20 pointer-events-none rounded-[2rem] blur-xl"
-                style={{ background: `radial-gradient(circle at 50% 0%, ${neonColor} 0%, transparent 70%)` }}
+              <div className="absolute inset-0 backdrop-blur-3xl z-0" />
+              
+              {/* Inner animated gradient pulse */}
+              <motion.div 
+                className="absolute inset-[-50%] opacity-20 mix-blend-screen pointer-events-none z-0"
+                style={{ background: `radial-gradient(circle at 50% 100%, ${neonColor}, transparent 60%)` }}
+                animate={{ opacity: [0.1, 0.3, 0.1] }}
+                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
               />
-              <div className="absolute inset-0 bg-white/5 mix-blend-overlay rounded-[2rem] pointer-events-none" />
 
-              {/* Logo / Badge */}
-              <div className="relative z-10 flex flex-col items-center justify-center mt-4">
+              <div className="absolute inset-0 bg-[url('/noise.png')] opacity-[0.15] mix-blend-overlay z-0 pointer-events-none" />
+
+              {/* Layer 3: Animated Light Sweep */}
+              <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none border-0">
+                <div className="absolute inset-[-100%] w-[300%] h-[300%] animate-[spin_6s_linear_infinite] opacity-20 mix-blend-overlay"
+                     style={{ background: `conic-gradient(from 0deg, transparent 0 340deg, ${neonColor} 360deg)` }} />
+              </div>
+
+              {/* Top Section */}
+              <div className="relative z-10 flex items-start justify-between">
                 <div 
-                  className="w-20 h-20 mb-6 flex items-center justify-center font-black text-2xl text-white relative shadow-lg"
+                  className="w-14 h-14 rounded-2xl flex items-center justify-center font-black text-xl text-white relative shadow-lg"
                   style={{
-                    clipPath: 'polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)',
                     background: `linear-gradient(135deg, ${neonColor} 0%, ${neonColor}66 100%)`,
-                    boxShadow: `0 0 30px ${neonColor}66`
+                    border: `1px solid ${neonColor}88`
                   }}
                 >
-                  <div 
-                    className="absolute inset-[2px] flex items-center justify-center"
-                    style={{
-                      clipPath: 'polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)',
-                      background: 'linear-gradient(180deg, rgba(20,20,25,0.95) 0%, rgba(5,5,8,1) 100%)'
-                    }}
-                  >
+                  <div className="absolute inset-[2px] rounded-[14px] bg-[#0a0a0f] flex items-center justify-center">
                     <span>{category.name.substring(0, 2).toUpperCase()}</span>
                   </div>
                 </div>
 
-                <h3 className="text-white font-black text-2xl text-center leading-tight drop-shadow-md">
-                  {category.name}
-                </h3>
+                <div 
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 backdrop-blur-md border border-white/10"
+                >
+                  <span className="text-white text-[10px] font-black uppercase tracking-wider">{category.toolsCount} Tools</span>
+                </div>
               </div>
 
-              {/* Tool Count */}
-              <div className="relative z-10 w-full flex justify-center mt-auto">
-                <div 
-                  className="flex items-center gap-2 px-4 py-2 rounded-full backdrop-blur-md border border-white/10"
-                  style={{ backgroundColor: `${neonColor}11` }}
-                >
-                  <span className="w-2 h-2 rounded-full" style={{ backgroundColor: neonColor, boxShadow: `0 0 10px ${neonColor}` }} />
-                  <span className="text-white text-[11px] font-black uppercase tracking-wider">{category.toolsCount} Tools</span>
-                </div>
+              {/* Bottom Section */}
+              <div className="relative z-10">
+                <h3 className="text-white font-black text-2xl leading-tight drop-shadow-md pr-4">
+                  {category.name}
+                </h3>
               </div>
             </motion.div>
           );
         })}
       </div>
 
-      {/* CSS to hide scrollbar */}
       <style dangerouslySetInnerHTML={{__html: `
         .hide-scrollbar::-webkit-scrollbar { display: none; }
         .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -121,7 +124,7 @@ export default function MobileCategoryCarousel({ categories }: MobileCategoryCar
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[110]"
+              className="fixed inset-0 bg-black/60 backdrop-blur-md z-[110]"
               onClick={() => setSelectedCategory(null)}
             />
             <motion.div
@@ -129,9 +132,8 @@ export default function MobileCategoryCarousel({ categories }: MobileCategoryCar
               animate={{ y: 0 }}
               exit={{ y: '100%', transition: { damping: 25, stiffness: 200 } }}
               transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-              className="fixed bottom-0 left-0 right-0 h-[85vh] bg-[#0a0a0f] z-[120] rounded-t-[2.5rem] border-t border-white/10 flex flex-col overflow-hidden shadow-[0_-20px_60px_rgba(0,0,0,0.8)]"
+              className="fixed bottom-0 left-0 right-0 h-[85vh] bg-[#050508] z-[120] rounded-t-[2.5rem] border-t border-white/10 flex flex-col overflow-hidden shadow-[0_-20px_60px_rgba(0,0,0,0.8)]"
             >
-              {/* Drag Handle */}
               <div className="w-full h-8 flex items-center justify-center shrink-0 cursor-grab active:cursor-grabbing" onClick={() => setSelectedCategory(null)}>
                 <div className="w-12 h-1.5 bg-white/20 rounded-full" />
               </div>
@@ -144,16 +146,14 @@ export default function MobileCategoryCarousel({ categories }: MobileCategoryCar
               </button>
 
               <div className="flex-1 overflow-y-auto px-6 pb-24">
-                {/* Modal Content */}
                 <div 
-                  className="w-full h-48 rounded-3xl mb-8 relative flex items-center justify-center overflow-hidden border border-white/10"
+                  className="w-full h-48 rounded-[2rem] mb-8 relative flex items-center justify-center overflow-hidden border border-white/10"
                   style={{ background: `linear-gradient(135deg, ${getCategoryColor(selectedCategory.name)}33, transparent)` }}
                 >
                   <div className="absolute inset-0 bg-[url('/noise.png')] opacity-20 mix-blend-overlay" />
                   <div 
-                    className="w-24 h-24 flex items-center justify-center font-black text-4xl text-white relative shadow-2xl"
+                    className="w-24 h-24 rounded-[2rem] flex items-center justify-center font-black text-4xl text-white relative shadow-2xl"
                     style={{
-                      clipPath: 'polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)',
                       background: `linear-gradient(180deg, rgba(20,20,25,0.9) 0%, rgba(5,5,8,1) 100%)`,
                       border: `2px solid ${getCategoryColor(selectedCategory.name)}`
                     }}
@@ -168,21 +168,10 @@ export default function MobileCategoryCarousel({ categories }: MobileCategoryCar
                   Curated for premium quality and performance.
                 </p>
 
-                <div className="space-y-4 mb-8">
-                  <div className="flex justify-between items-center p-4 rounded-2xl bg-white/5 border border-white/5">
-                    <span className="text-zinc-400 text-sm font-bold">Total Tools</span>
-                    <span className="text-white font-black">{selectedCategory.toolsCount}</span>
-                  </div>
-                  <div className="flex justify-between items-center p-4 rounded-2xl bg-white/5 border border-white/5">
-                    <span className="text-zinc-400 text-sm font-bold">Trending Status</span>
-                    <span className="text-emerald-400 font-black flex items-center gap-1">High <ArrowRight className="w-4 h-4 -rotate-45" /></span>
-                  </div>
-                </div>
-
                 <button 
                   onClick={() => router.push(`/category/${selectedCategory.slug}`)}
-                  className="w-full h-14 rounded-2xl text-white font-black text-[15px] flex items-center justify-center gap-2 active:scale-[0.98] transition-transform shadow-xl"
-                  style={{ background: `linear-gradient(90deg, ${getCategoryColor(selectedCategory.name)}, ${getCategoryColor(selectedCategory.name)}88)` }}
+                  className="w-full h-14 rounded-[1.5rem] text-white font-black text-[16px] flex items-center justify-center gap-2 active:scale-[0.98] transition-transform shadow-[0_10px_30px_rgba(0,0,0,0.5)]"
+                  style={{ background: `linear-gradient(90deg, ${getCategoryColor(selectedCategory.name)}, ${getCategoryColor(selectedCategory.name)}aa)` }}
                 >
                   <span>Explore Category</span>
                   <ChevronRight className="w-5 h-5" />
