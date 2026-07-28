@@ -102,6 +102,47 @@ export default function HomeClient() {
                 </p>
               </div>
               <CategoryGalaxy categories={categories} />
+      
+      {/* Premium Floating Information Bar */}
+      <div className="w-full flex justify-center -mt-8 md:-mt-12 relative z-20 pb-12">
+        <div className="flex flex-wrap items-center justify-center gap-4 md:gap-8 px-6 md:px-12 py-4 rounded-full bg-[#050508]/80 backdrop-blur-2xl border border-white/10 shadow-[0_20px_40px_rgba(0,0,0,0.5)]">
+          
+          <div className="flex items-center gap-3">
+            <div className="w-8 h-8 rounded-full bg-purple-500/20 flex items-center justify-center border border-purple-500/30 shadow-[0_0_15px_rgba(168,85,247,0.3)]">
+              <span className="text-purple-400 font-bold text-sm">✓</span>
+            </div>
+            <div className="flex flex-col">
+              <span className="text-white text-sm font-black tracking-tight leading-tight">317+ AI Tools</span>
+              <span className="text-zinc-400 text-[10px] uppercase tracking-wider font-bold">Curated & Verified</span>
+            </div>
+          </div>
+
+          <div className="hidden md:block w-px h-8 bg-white/10" />
+
+          <div className="flex items-center gap-3">
+            <div className="w-8 h-8 rounded-full bg-blue-500/20 flex items-center justify-center border border-blue-500/30 shadow-[0_0_15px_rgba(59,130,246,0.3)]">
+              <span className="text-blue-400 font-bold text-sm">✓</span>
+            </div>
+            <div className="flex flex-col">
+              <span className="text-white text-sm font-black tracking-tight leading-tight">100% Free</span>
+              <span className="text-zinc-400 text-[10px] uppercase tracking-wider font-bold">Forever & Always</span>
+            </div>
+          </div>
+
+          <div className="hidden md:block w-px h-8 bg-white/10" />
+
+          <div className="flex items-center gap-3">
+            <div className="w-8 h-8 rounded-full bg-emerald-500/20 flex items-center justify-center border border-emerald-500/30 shadow-[0_0_15px_rgba(16,185,129,0.3)]">
+              <span className="text-emerald-400 font-bold text-sm">✓</span>
+            </div>
+            <div className="flex flex-col">
+              <span className="text-white text-sm font-black tracking-tight leading-tight">Fast Search</span>
+              <span className="text-zinc-400 text-[10px] uppercase tracking-wider font-bold">Blazing Performance</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
             </div>
 
             {/* Huge Wave Divider */}
