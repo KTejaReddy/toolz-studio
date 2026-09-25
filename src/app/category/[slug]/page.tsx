@@ -1,82 +1,90 @@
-import React from 'react';
-import { notFound } from 'next/navigation';
-import Link from 'next/link';
-import data from '@/data/tools-data.json';
-import CategoryClient from '@/components/CategoryClient';
-import { ChevronRight, Layers } from 'lucide-react';
+import React from "react";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import Link from "next/link";
+import CategoryClient from "@/components/CategoryClient";
+import { categories, getCategory, toolsInCategory } from "@/lib/data";
+import { SITE_URL } from "@/lib/site";
+import { ChevronRight, Layers } from "lucide-react";
 
 interface CategoryPageProps {
   params: Promise<{ slug: string }>;
 }
 
-// Generate static routes at build time
 export async function generateStaticParams() {
-  return data.categories.map((category) => ({
-    slug: category.slug,
-  }));
+  return categories.map((category) => ({ slug: category.slug }));
 }
 
-// Generate dynamic metadata
-export async function generateMetadata({ params }: CategoryPageProps) {
+export async function generateMetadata({ params }: CategoryPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const category = data.categories.find((c) => c.slug === slug);
+  const category = getCategory(slug);
   if (!category) return {};
 
+  const actual = toolsInCategory(slug).length;
   return {
-    title: `${category.name} AI Tools - Discover the Best Tools`,
-    description: `Explore the top ${category.toolsCount} AI tools for ${category.name}. Compare features, visit official websites, and find similar platforms.`,
+    title: `Free ${category.name} AI Tools — ${actual} Verified`,
+    description: `Explore ${actual} ${category.name} AI tools with verified free access. Compare features, free-tier limits, and visit official websites.`,
+    alternates: { canonical: `/category/${slug}` },
+    openGraph: {
+      title: `Free ${category.name} AI Tools — ${actual} Verified`,
+      description: `${actual} ${category.name} tools checked for genuine free access.`,
+      url: `/category/${slug}`,
+    },
   };
 }
 
 export default async function CategoryPage({ params }: CategoryPageProps) {
   const { slug } = await params;
-  const category = data.categories.find((c) => c.slug === slug);
+  const category = getCategory(slug);
+  if (!category) notFound();
 
-  if (!category) {
-    notFound();
-  }
+  const categoryTools = toolsInCategory(slug);
+  const count = categoryTools.length;
 
-  // Filter tools belonging to this category
-  const categoryTools = data.tools.filter((t) => t.categorySlug === slug);
-
-  // Generate category description
-  const categoryDescription = `Explore our curated selection of ${categoryTools.length} state-of-the-art ${category.name} tools designed to automate tasks, improve speed, and enhance your creative output.`;
+  const itemListLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: `${category.name} AI Tools`,
+    numberOfItems: count,
+    itemListElement: categoryTools.map((t, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      url: `${SITE_URL}/tool/${t.slug}`,
+      name: t.name,
+    })),
+  };
 
   return (
     <div className="py-6 pb-16 space-y-8">
-      
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListLd) }} />
+
       {/* Breadcrumbs */}
-      <nav className="flex items-center gap-2 text-xs font-semibold text-zinc-500">
-        <Link href="/" className="hover:text-white transition-colors">
-          Home
-        </Link>
+      <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-semibold text-zinc-500">
+        <Link href="/" className="hover:text-white transition-colors">Home</Link>
         <ChevronRight className="h-3 w-3 shrink-0" />
-        <Link href="/categories" className="hover:text-white transition-colors">
-          Categories
-        </Link>
+        <Link href="/categories" className="hover:text-white transition-colors">Categories</Link>
         <ChevronRight className="h-3 w-3 shrink-0" />
-        <span className="text-zinc-300 truncate">{category.name}</span>
+        <span className="text-zinc-300 truncate" aria-current="page">{category.name}</span>
       </nav>
 
-      {/* Header Info */}
+      {/* Header */}
       <div className="space-y-4 max-w-3xl">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 text-xs font-semibold text-purple-400 bg-white/5 border border-white/10 rounded-full shadow-inner">
           <Layers className="h-4 w-4" />
-          <span className="tracking-wide uppercase">Category Directory</span>
+          <span className="tracking-wide uppercase">Category</span>
         </div>
         <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white to-zinc-400">
           {category.name}
         </h1>
         <p className="text-lg text-zinc-400 leading-relaxed max-w-xl">
-          {categoryDescription}
+          {count} tool{count === 1 ? "" : "s"} with verified free access — checked against each tool&rsquo;s official
+          website, with honest free-tier limits.
         </p>
       </div>
 
       <hr className="border-white/10" />
 
-      {/* Category Search and Grid */}
       <CategoryClient categoryName={category.name} tools={categoryTools} />
-
     </div>
   );
 }

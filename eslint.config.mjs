@@ -18,7 +18,17 @@ const eslintConfig = [
       "out/**",
       "build/**",
       "next-env.d.ts",
+      ".netlify/**",
+      "scripts/.compiled/**",
+      "scratch/**",
+      "scripts/legacy-tools-data.json",
     ],
+  },
+  {
+    files: ["scripts/**/*.mjs"],
+    rules: {
+      "@typescript-eslint/no-require-imports": "off",
+    },
   },
 ];
 

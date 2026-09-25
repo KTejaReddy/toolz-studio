@@ -34,7 +34,7 @@ export const categoryColors: Record<string, { from: string; to: string; shadow: 
   'website-builders': { 
     from: 'from-indigo-500', to: 'to-blue-500', shadow: 'shadow-indigo-500/20', border: 'border-indigo-500/30', bg: 'bg-indigo-500/10', text: 'text-indigo-400'
   },
-  'ui-ux': { 
+  'uiux': { 
     from: 'from-violet-500', to: 'to-purple-500', shadow: 'shadow-violet-500/20', border: 'border-violet-500/30', bg: 'bg-violet-500/10', text: 'text-violet-400'
   },
   'presentations': { 
@@ -60,6 +60,29 @@ export const categoryColors: Record<string, { from: string; to: string; shadow: 
   },
   'content-creation': { 
     from: 'from-rose-500', to: 'to-pink-500', shadow: 'shadow-rose-500/20', border: 'border-rose-500/30', bg: 'bg-rose-500/10', text: 'text-rose-400'
+  },
+  // Stage 2 categories
+  'local-ai': { 
+    from: 'from-lime-500', to: 'to-green-500', shadow: 'shadow-lime-500/20', border: 'border-lime-500/30', bg: 'bg-lime-500/10', text: 'text-lime-400'
+  },
+  'model-platforms': { 
+    from: 'from-sky-600', to: 'to-cyan-500', shadow: 'shadow-sky-500/20', border: 'border-sky-500/30', bg: 'bg-sky-500/10', text: 'text-sky-400'
+  },
+  'translation': { 
+    from: 'from-orange-400', to: 'to-rose-500', shadow: 'shadow-orange-500/20', border: 'border-orange-500/30', bg: 'bg-orange-500/10', text: 'text-orange-400'
+  },
+  'transcription': { 
+    from: 'from-teal-400', to: 'to-emerald-500', shadow: 'shadow-teal-500/20', border: 'border-teal-500/30', bg: 'bg-teal-500/10', text: 'text-teal-400'
+  },
+  '3d-generation': { 
+    from: 'from-indigo-400', to: 'to-fuchsia-500', shadow: 'shadow-indigo-500/20', border: 'border-indigo-500/30', bg: 'bg-indigo-500/10', text: 'text-indigo-400'
+  },
+  // Stage 3 categories
+  'meetings': { 
+    from: 'from-blue-400', to: 'to-indigo-500', shadow: 'shadow-blue-500/20', border: 'border-blue-500/30', bg: 'bg-blue-500/10', text: 'text-blue-400'
+  },
+  'accessibility': { 
+    from: 'from-amber-400', to: 'to-yellow-500', shadow: 'shadow-amber-500/20', border: 'border-amber-500/30', bg: 'bg-amber-500/10', text: 'text-amber-400'
   }
 };
 

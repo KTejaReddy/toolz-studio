@@ -41,7 +41,7 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
 };
 
 export default function CategoryCard({ category }: CategoryCardProps) {
-  const { name, slug, toolsCount } = category;
+  const { name, slug, toolCount: toolsCount } = category;
   const IconComponent = iconMap[slug] || Layers;
   const colors = getCategoryColors(slug);
 
@@ -129,11 +129,11 @@ export default function CategoryCard({ category }: CategoryCardProps) {
                 {name}
               </h3>
               
-              {/* Category Badge (Kept original slanted clip path) */}
+              {/* Category Badge — count always derived from dataset */}
               <div className="inline-flex items-center gap-2 px-5 py-2 rounded-none bg-zinc-900 border border-white/10 transition-all duration-500 group-hover:bg-zinc-800" style={{ clipPath: "polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%)" }}>
                 <span className="w-2 h-2 rounded-full bg-emerald-400 relative shadow-[0_0_15px_rgba(52,211,153,1)]" />
                 <p className="text-[10px] font-black uppercase tracking-[0.25em] text-white">
-                  {toolsCount} {toolsCount === 1 ? 'Node' : 'Nodes'}
+                  {toolsCount} {toolsCount === 1 ? 'Tool' : 'Tools'}
                 </p>
               </div>
             </div>

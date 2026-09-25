@@ -1,20 +1,23 @@
 import React from 'react';
-import data from '@/data/tools-data.json';
+import type { Metadata } from 'next';
 import CategoryGrid from '@/components/CategoryGrid';
 import { Layers } from 'lucide-react';
-import { Metadata } from 'next';
+import { categories as derivedCategories, toolCount } from '@/lib/data';
 
 export const metadata: Metadata = {
-  title: 'AI Tool Categories - Browse by Specialized Area',
-  description: 'Browse through 20 curated categories of AI tools, including developers, writers, image generation, audio & music, voice AI, and more.',
+  title: `All Categories — ${toolCount} Free AI Tools`,
+  description: `Browse ${derivedCategories.length} categories of free-access AI tools — from coding assistants to image generation — each entry verified against its official website.`,
+  alternates: { canonical: '/categories' },
+  openGraph: {
+    title: `All Categories — ${toolCount} Free AI Tools | Toolz Studio`,
+    description: `Browse ${derivedCategories.length} categories of verified free AI tools.`,
+    url: '/categories',
+  },
 };
 
 export default function CategoriesPage() {
-  const { categories } = data;
-
   return (
     <div className="py-8 pb-16 space-y-12">
-      
       {/* Page Header */}
       <div className="space-y-4 max-w-2xl text-center mx-auto">
         <div className="inline-flex items-center justify-center gap-2 px-4 py-1.5 text-xs font-semibold text-purple-400 bg-white/5 border border-white/10 rounded-full shadow-inner">
@@ -25,15 +28,15 @@ export default function CategoriesPage() {
           AI Categories
         </h1>
         <p className="text-lg text-zinc-400 leading-relaxed max-w-xl mx-auto">
-          Discover specialized artificial intelligence platforms curated across 20 distinct industry categories.
+          {toolCount} verified tools organized across {derivedCategories.length} categories — every count below is
+          computed live from the dataset.
         </p>
       </div>
 
       <hr className="border-white/10 max-w-4xl mx-auto" />
 
       {/* Grid */}
-      <CategoryGrid categories={categories} />
-
+      <CategoryGrid categories={derivedCategories} />
     </div>
   );
 }

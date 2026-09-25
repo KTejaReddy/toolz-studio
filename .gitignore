@@ -36,6 +36,20 @@ yarn-error.log*
 # vercel
 .vercel
 
+# netlify
+.netlify
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# data pipeline build output + reports
+scripts/.compiled/
+scripts/link-report.json
+scripts/migration-report.json
+scripts/logo-report.json
+scripts/discovery-report.json
+scripts/.compiled/slugs.txt
+
+# freebuff agent state
+.freebuff/

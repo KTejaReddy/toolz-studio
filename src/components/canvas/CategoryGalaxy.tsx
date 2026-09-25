@@ -61,8 +61,13 @@ export default function CategoryGalaxy({ categories }: CategoryGalaxyProps) {
   const next = () => setActiveIndex((prev) => (prev + 1) % categories.length);
   const prev = () => setActiveIndex((prev) => (prev - 1 + categories.length) % categories.length);
 
+  const containerRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
+      // Only respond when the carousel (or something inside it) has focus —
+      // never hijack arrows from page scrolling or the search box.
+      const active = document.activeElement;
+      if (!containerRef.current || !active || !containerRef.current.contains(active)) return;
       if (e.key === 'ArrowRight') next();
       if (e.key === 'ArrowLeft') prev();
     };
@@ -89,7 +94,11 @@ export default function CategoryGalaxy({ categories }: CategoryGalaxyProps) {
 
   return (
     <div 
-      className="w-full h-[400px] sm:h-[500px] md:h-[650px] lg:h-[750px] relative overflow-hidden bg-[#030305] select-none rounded-[2rem] md:rounded-[3rem] border border-white/5"
+      ref={containerRef}
+      role="region"
+      aria-label="Category showcase — use left and right arrow keys to browse"
+      tabIndex={0}
+      className="w-full h-[340px] sm:h-[420px] md:h-[520px] lg:h-[560px] relative overflow-hidden bg-[#030305] select-none rounded-[2rem] md:rounded-[3rem] border border-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500/50"
       onPointerDown={handlePointerDown}
       onPointerUp={handlePointerUp}
       onPointerLeave={handlePointerUp}
@@ -100,7 +109,7 @@ export default function CategoryGalaxy({ categories }: CategoryGalaxyProps) {
     >
       {/* Background Ambience */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(20,20,40,0.4)_0%,_rgba(3,3,5,1)_70%)] pointer-events-none" />
-      <div className="absolute inset-0 bg-[url('/noise.png')] opacity-20 mix-blend-overlay pointer-events-none" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(120,120,255,0.06),transparent_60%)] opacity-40 pointer-events-none" />
       
       {/* 3D Perspective Container - Scaled proportionally per breakpoint */}
       <div 
@@ -246,7 +255,7 @@ export default function CategoryGalaxy({ categories }: CategoryGalaxyProps) {
                       }}
                     >
                       <span className="w-3 h-3 rounded-full shadow-[0_0_15px_currentColor]" style={{ backgroundColor: neonColor }} />
-                      <span className="text-white text-xs font-black uppercase tracking-[0.2em]">{category.toolsCount} Tools</span>
+                      <span className="text-white text-xs font-black uppercase tracking-[0.2em]">{category.toolCount} Tools</span>
                     </div>
                   </div>
                   
