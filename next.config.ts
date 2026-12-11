@@ -26,21 +26,31 @@ const securityHeaders = [
   },
 ];
 
+const isPages = process.env.GITHUB_PAGES === "true";
+
 const nextConfig: NextConfig = {
-  images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "www.google.com",
-        pathname: "/**",
-      },
-    ],
-  },
-  async headers() {
-    return [
-      { source: "/(.*)", headers: securityHeaders },
-    ];
-  },
+  ...(isPages
+    ? {
+        output: "export",
+        trailingSlash: true,
+        basePath: "/toolz-studio",
+        assetPrefix: "/toolz-studio",
+        images: { unoptimized: true },
+      }
+    : {
+        images: {
+          remotePatterns: [
+            {
+              protocol: "https",
+              hostname: "www.google.com",
+              pathname: "/**",
+            },
+          ],
+        },
+        async headers() {
+          return [{ source: "/(.*)", headers: securityHeaders }];
+        },
+      }),
 };
 
 export default nextConfig;

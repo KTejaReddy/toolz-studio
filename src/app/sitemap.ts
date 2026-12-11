@@ -2,6 +2,8 @@ import type { MetadataRoute } from "next";
 import { tools, categories, mostRecentVerificationDate } from "@/lib/data";
 import { SITE_URL } from "@/lib/site";
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date(mostRecentVerificationDate + "T00:00:00Z");
 
