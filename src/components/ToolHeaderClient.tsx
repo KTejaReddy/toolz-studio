@@ -46,7 +46,7 @@ export default function ToolHeaderClient({ tool }: ToolHeaderClientProps) {
             ) : (
               <div className="relative w-24 h-24 shrink-0 bg-zinc-900 border border-white/10 rounded-3xl p-3 flex items-center justify-center shadow-xl">
                 <Image
-                  src={officialLogo}
+                  src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}${officialLogo}`}
                   alt=""
                   width={96}
                   height={96}

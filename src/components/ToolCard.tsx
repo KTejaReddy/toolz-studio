@@ -56,7 +56,7 @@ export default function ToolCard({ tool }: ToolCardProps) {
                 style={{ clipPath: "polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)" }}
               >
                 <Image
-                  src={officialLogo}
+                  src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}${officialLogo}`}
                   alt=""
                   width={56}
                   height={56}

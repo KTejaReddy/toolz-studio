@@ -178,7 +178,7 @@ function SearchResultItem({ tool, active, onSelect, onHover }: { tool: Tool; act
         aria-hidden="true"
       >
         {tool.officialLogo && !imgError ? (
-          <Image src={tool.officialLogo} alt="" fill className="object-cover" onError={() => setImgError(true)} unoptimized />
+          <Image src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}${tool.officialLogo}`} alt="" fill className="object-cover" onError={() => setImgError(true)} unoptimized />
         ) : (
           tool.badgeInitials
         )}
